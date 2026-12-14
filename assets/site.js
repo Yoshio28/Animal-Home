@@ -25,7 +25,9 @@
   /* Animación de temporada: el <head> fija data-season; aquí solo se describe la escena */
   var sceneTitle = document.getElementById('scene-title');
   var SCENES = {
-    winter: 'Ilustración animada: un perro y un gato felices con gorro de Navidad dentro de una casita, mientras cae la nieve',
+    christmas: 'Ilustración animada: un perro y un gato felices con gorro de Navidad dentro de una casita con luces, mientras cae la nieve',
+    winter: 'Ilustración animada: un perro y un gato felices con bufanda dentro de una casita, mientras cae la nieve',
+    valentine: 'Ilustración animada de San Valentín: un perro con diadema de corazones y un gato con moño en una casita, con globos y corazones',
     spring: 'Ilustración animada: un perro con corona de flores y un gato con moño dentro de una casita, con mariposas y pétalos',
     summer: 'Ilustración animada: un perro con lentes de sol y collar de flores y un gato con sombrero de paja en una casita junto a la playa',
     autumn: 'Ilustración animada: un perro con bufanda y un gato con boina dentro de una casita, mientras caen hojas de otoño',
