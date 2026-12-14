@@ -1,0 +1,66 @@
+[
+  {
+    "id": "placa",
+    "title": "Placas de identificación",
+    "description": "Placa grabada con el nombre de tu mascota y tu teléfono.",
+    "price": 150,
+    "image": "assets/products/placa.webp",
+    "placeholder": true
+  },
+  {
+    "id": "collar",
+    "title": "Collar ajustable",
+    "description": "Collar cómodo y resistente, en varias tallas y colores.",
+    "price": 180,
+    "image": "assets/products/collar.webp",
+    "placeholder": true
+  },
+  {
+    "id": "correa",
+    "title": "Correa",
+    "description": "Correa resistente con mosquetón metálico para tus paseos.",
+    "price": 220,
+    "image": "assets/products/correa.webp",
+    "placeholder": true
+  },
+  {
+    "id": "pechera",
+    "title": "Pechera",
+    "description": "Pechera acolchada que reparte la presión al pasear.",
+    "price": 350,
+    "image": "assets/products/pechera.webp",
+    "placeholder": true
+  },
+  {
+    "id": "cama",
+    "title": "Cama",
+    "description": "Cama acolchada para que descanse cómodo en casa.",
+    "price": 650,
+    "image": "assets/products/cama.webp",
+    "placeholder": true
+  },
+  {
+    "id": "juguete",
+    "title": "Juguetes",
+    "description": "Pelotas y mordederas para jugar y entretenerse.",
+    "price": 120,
+    "image": "assets/products/juguete.webp",
+    "placeholder": true
+  },
+  {
+    "id": "plato",
+    "title": "Plato para comida y agua",
+    "description": "Plato fácil de lavar para su alimento o agua.",
+    "price": 160,
+    "image": "assets/products/plato.webp",
+    "placeholder": true
+  },
+  {
+    "id": "transportadora",
+    "title": "Transportadora",
+    "description": "Para llevar a tu perro o gato de forma segura.",
+    "price": 850,
+    "image": "assets/products/transportadora.webp",
+    "placeholder": true
+  }
+]

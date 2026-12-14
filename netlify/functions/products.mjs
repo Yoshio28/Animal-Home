@@ -2,7 +2,7 @@
 import { catalog } from "../lib/catalog.mjs";
 
 // Valores iniciales con ilustraciones del sitio. Los precios son de ejemplo (placeholder: true) hasta que se editen.
-const img = (n) => `/assets/products/${n}.webp`;
+const img = (n) => `assets/products/${n}.webp`;
 export const PRODUCTS = [
   { id: "placa", title: "Placas de identificación", description: "Placa grabada con el nombre de tu mascota y tu teléfono.", price: 150, image: img("placa"), placeholder: true },
   { id: "collar", title: "Collar ajustable", description: "Collar cómodo y resistente, en varias tallas y colores.", price: 180, image: img("collar"), placeholder: true },

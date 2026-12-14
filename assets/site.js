@@ -32,7 +32,7 @@
   syncVideo();
 
   /* Horario: día actual y estado, en hora de Hermosillo (UTC-7, sin horario de verano) */
-  var H = {0:[[9,17]],1:[[8,20]],2:[[8,20]],3:[[8,20]],4:[[8,20]],5:[[8,20]],6:[[8,20]]};
+  var H = (window.AH_CONFIG || {}).hours || {0:[],1:[],2:[],3:[],4:[],5:[],6:[]};
   var now = new Date(Date.now() - 7*3600e3);
   var day = now.getUTCDay(), h = now.getUTCHours() + now.getUTCMinutes()/60;
   var row = document.querySelector('#hours tr[data-day="'+day+'"]');
@@ -90,37 +90,34 @@
   function onReduce(){ syncVideo(); if(reduce.matches) layers.forEach(function(l){ l.style.transform = ''; }); else req(); }
   if(reduce.addEventListener) reduce.addEventListener('change', onReduce); else if(reduce.addListener) reduce.addListener(onReduce);
 
-  /* ===== Promociones y servicios (Netlify Functions + Blobs) ===== */
-  var WA = 'https://wa.me/526622164455?text=';
+  /* ===== Datos administrables: promociones, servicios y accesorios (ver assets/store.js) ===== */
+  var Store = window.AHStore, CFG = window.AH_CONFIG || {};
+  var WA = 'https://wa.me/' + (CFG.whatsapp || '526622164455') + '?text=';
   var plist = document.getElementById('promo-list'), empty = document.getElementById('promo-empty');
   var slist = document.getElementById('serv-list');
-  var bar = document.getElementById('admin-bar');
+  var strip = document.getElementById('admin-strip');
   var waIcon = document.querySelector('.btn-wa svg').outerHTML;
   var icons = {};
   [].forEach.call(slist.querySelectorAll('.card[data-id]'), function(c){ var i = c.querySelector('.ico'); if(i) icons[c.dataset.id] = i.outerHTML; });
   var GENERIC = '<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="25" r="7"/><circle cx="10" cy="16" r="3.5"/><circle cx="16.5" cy="9.5" r="3.5"/><circle cx="23.5" cy="9.5" r="3.5"/><circle cx="30" cy="16" r="3.5"/></svg>';
   var MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
   var money = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 2, minimumFractionDigits: 0 });
-  function todayH(){ return new Date(Date.now() - 7*3600e3).toISOString().slice(0,10); }
+  var todayH = Store.todayH;
   function fmt(d){ var a = d.split('-'); return (+a[2]) + ' ' + MES[+a[1]-1] + ' ' + a[0]; }
-  function pw(){ try { return sessionStorage.getItem('animalhome-admin') || ''; } catch(e){ return ''; } }
-  function setPw(v){ try { v ? sessionStorage.setItem('animalhome-admin', v) : sessionStorage.removeItem('animalhome-admin'); } catch(e){} }
-  function isAdmin(){ return !!pw(); }
+  function fmtLong(d){ return DIA[new Date(d + 'T12:00:00Z').getUTCDay()] + ' ' + fmt(d); }
+  function addDays(d, n){ return new Date(Date.parse(d + 'T00:00:00Z') + n*864e5).toISOString().slice(0,10); }
+  function isAdmin(){ return Store.isAdmin(); }
   function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
-  function hdr(extra){ var h = extra || {}; if(isAdmin()) h['x-admin-password'] = pw(); return h; }
-  function api(url, opt){
-    return fetch(url, opt).then(function(r){
-      return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok){ var e = new Error(j.error || 'No se pudo conectar con el servidor.'); e.status = r.status; throw e; } return j; });
-    });
-  }
-  function img(src, alt){ var i = el('img', 'card-img'); i.src = src; i.alt = alt; i.loading = 'lazy'; i.decoding = 'async'; i.width = 640; i.height = 400; return i; }
+  function img(src, alt){ var i = el('img', 'card-img'); i.src = Store.imgSrc(src); i.alt = alt; i.loading = 'lazy'; i.decoding = 'async'; i.width = 640; i.height = 400; return i; }
   function priceEl(v){ var p = el('p', 'price'); p.appendChild(document.createTextNode(money.format(v) + ' ')); p.appendChild(el('small', null, 'MXN')); return p; }
-  function waBtn(label, msg, aria, cls){
-    var w = el('a', cls || 'btn btn-wa'); w.href = WA + encodeURIComponent(msg); w.target = '_blank'; w.rel = 'noopener';
+  function waBtn(label, msg, aria, cls, to){
+    var w = el('a', cls || 'btn btn-wa'); w.href = (to ? 'https://wa.me/' + to + '?text=' : WA) + encodeURIComponent(msg); w.target = '_blank'; w.rel = 'noopener';
     if(aria) w.setAttribute('aria-label', aria);
     w.innerHTML = waIcon; w.appendChild(document.createTextNode(label)); return w;
   }
-  function chip(text, warn){ return el('span', 'chip' + (warn ? ' warn' : ''), text); }
+  function chip(text, cls){ return el('span', 'chip' + (cls ? ' ' + cls : ''), text); }
+  function btn(text, cls, fn, aria){ var b = el('button', cls, text); b.type = 'button'; if(aria) b.setAttribute('aria-label', aria); b.addEventListener('click', fn); return b; }
 
   /* --- Promociones --- */
   var promos = [];
@@ -132,7 +129,7 @@
     if(admin){
       var t = todayH();
       h.appendChild(chip(pr.end < t ? 'Vencida' : pr.start > t ? 'Programada' : 'Activa'));
-      if(pr.placeholder) h.appendChild(chip('Precio de ejemplo', true));
+      if(pr.placeholder) h.appendChild(chip('Precio de ejemplo', 'warn'));
     }
     a.appendChild(h);
     a.appendChild(el('p', null, pr.description || ''));
@@ -144,9 +141,9 @@
     a.appendChild(waBtn('Pedir por WhatsApp', 'Hola, Animal Home. Me interesa la promoción "' + pr.title + '". ¿Me pueden dar más información?', 'Pedir por WhatsApp la promoción ' + pr.title));
     if(admin){
       var act = el('div', 'actions');
-      var ed = el('button', 'edit', 'Editar'); ed.type = 'button'; ed.addEventListener('click', function(){ openPromo(pr); });
-      var del = el('button', 'del', 'Eliminar'); del.type = 'button'; del.addEventListener('click', function(){ removePromo(pr); });
-      act.appendChild(ed); act.appendChild(del); a.appendChild(act);
+      act.appendChild(btn('Editar', 'edit', function(){ openPromo(pr); }));
+      act.appendChild(btn('Eliminar', 'del', function(){ removePromo(pr); }));
+      a.appendChild(act);
     }
     return a;
   }
@@ -158,14 +155,14 @@
     empty.hidden = promos.length > 0;
   }
   function loadPromos(){
-    var admin = isAdmin();
-    return api('/api/promos' + (admin ? '?all=1' : ''), { headers: hdr(), cache: 'no-store' })
+    document.getElementById('admin-bar').hidden = !isAdmin();
+    return Store.list('promos')
       .then(function(items){ promos = Array.isArray(items) ? items : []; renderPromos(); })
-      .catch(function(e){ if(e.status === 401){ setPw(''); return load(); } promos = []; renderPromos(); });
+      .catch(function(e){ if(e.status === 401){ Store.logout(); return load(); } promos = []; renderPromos(); });
   }
   function removePromo(pr){
     if(!window.confirm('¿Eliminar la promoción "' + pr.title + '"?')) return;
-    api('/api/promos?id=' + encodeURIComponent(pr.id), { method: 'DELETE', headers: hdr() }).then(loadPromos, function(e){ alert(e.message); });
+    Store.remove('promos', pr.id).then(loadPromos, function(e){ alert(e.message); });
   }
 
   /* --- Catálogos administrables: servicios y accesorios --- */
@@ -176,17 +173,17 @@
       if(it.image) a.appendChild(img(it.image, it.title));
       else { var t = document.createElement('template'); t.innerHTML = (o.icons && o.icons[it.id]) || GENERIC; a.appendChild(t.content.firstChild); }
       var h = el('h3', null, it.title);
-      if(admin && it.placeholder) h.appendChild(chip('Precio de ejemplo', true));
+      if(admin && it.placeholder) h.appendChild(chip('Precio de ejemplo', 'warn'));
       a.appendChild(h);
       a.appendChild(el('p', null, it.description || ''));
       if(it.price != null) a.appendChild(priceEl(it.price));
       a.appendChild(waBtn(o.waLabel, o.waMsg(it.title), o.waLabel + ' por WhatsApp: ' + it.title, 'btn btn-wa sm'));
+      if(o.book){ var bk = el('a', 'book-link', 'Agendar cita'); bk.href = '#citas'; bk.dataset.service = it.id; bk.setAttribute('aria-label', 'Agendar cita de ' + it.title); a.appendChild(bk); }
       if(admin){
         var act = el('div', 'actions');
-        var ed = el('button', 'edit', 'Editar'); ed.type = 'button'; ed.addEventListener('click', function(){ openItem(c, it); });
-        var del = el('button', 'del', 'Eliminar'); del.type = 'button'; del.addEventListener('click', function(){ c.remove(it); });
-        ed.setAttribute('aria-label', 'Editar ' + o.noun + ' ' + it.title); del.setAttribute('aria-label', 'Eliminar ' + o.noun + ' ' + it.title);
-        act.appendChild(ed); act.appendChild(del); a.appendChild(act);
+        act.appendChild(btn('Editar', 'edit', function(){ openItem(c, it); }, 'Editar ' + o.noun + ' ' + it.title));
+        act.appendChild(btn('Eliminar', 'del', function(){ c.remove(it); }, 'Eliminar ' + o.noun + ' ' + it.title));
+        a.appendChild(act);
       }
       return a;
     }
@@ -198,26 +195,226 @@
     };
     c.load = function(){
       o.bar.hidden = !isAdmin();
-      return api(o.api + (isAdmin() ? '?all=1' : ''), { headers: hdr(), cache: 'no-store' })
-        .then(function(items){ if(Array.isArray(items)){ c.items = items; c.render(); } })
+      return Store.list(o.kind)
+        .then(function(items){ if(Array.isArray(items)){ c.items = items; c.render(); if(o.onLoad) o.onLoad(items); } })
         .catch(function(){ /* se queda el contenido escrito en el HTML */ });
     };
     c.remove = function(it){
       if(!window.confirm('¿Eliminar ' + o.article + ' ' + o.noun + ' "' + it.title + '"?')) return;
-      api(o.api + '?id=' + encodeURIComponent(it.id), { method: 'DELETE', headers: hdr() }).then(c.load, function(e){ alert(e.message); });
+      Store.remove(o.kind, it.id).then(c.load, function(e){ alert(e.message); });
     };
     o.add.addEventListener('click', function(){ openItem(c, null); });
     return c;
   }
-  var services = Catalog({ api: '/api/services', list: slist, bar: document.getElementById('serv-admin'), add: document.getElementById('add-service'),
-    noun: 'servicio', article: 'el', icons: icons, waLabel: 'Preguntar',
+  var services = Catalog({ kind: 'services', list: slist, bar: document.getElementById('serv-admin'), add: document.getElementById('add-service'),
+    noun: 'servicio', article: 'el', icons: icons, waLabel: 'Preguntar', book: true, onLoad: setServices,
     waMsg: function(t){ return 'Hola, Animal Home. Quiero información sobre: ' + t + '.'; } });
-  var products = Catalog({ api: '/api/products', list: document.getElementById('prod-list'), bar: document.getElementById('prod-admin'), add: document.getElementById('add-product'),
+  var products = Catalog({ kind: 'products', list: document.getElementById('prod-list'), bar: document.getElementById('prod-admin'), add: document.getElementById('add-product'),
     noun: 'accesorio', article: 'el', waLabel: 'Preguntar disponibilidad',
     waMsg: function(t){ return 'Hola, Animal Home. ¿Tienen disponible: ' + t + '? Me gustaría saber tallas, colores y precio.'; } });
   var catalogs = [services, products];
 
-  function load(){ bar.hidden = !isAdmin(); return Promise.all([loadPromos()].concat(catalogs.map(function(c){ return c.load(); }))); }
+  function load(){
+    var admin = isAdmin();
+    strip.hidden = !admin;
+    document.body.classList.toggle('is-admin', admin);
+    return Promise.all([loadPromos(), loadOccupied(), loadAgenda()].concat(catalogs.map(function(c){ return c.load(); })));
+  }
+
+  /* ===== Citas ===== */
+  var CC = CFG.citas || {};
+  var svcList = [].map.call(slist.querySelectorAll('.card[data-id]'), function(c){
+    return { id: c.dataset.id, title: c.querySelector('h3').textContent, duration: +(c.dataset.duration || 30) };
+  });
+  var occupied = [];
+  var book = document.getElementById('book');
+  var bService = document.getElementById('b-service'), bDate = document.getElementById('b-date'), bSlots = document.getElementById('b-slots');
+  var bNote = document.getElementById('b-slots-note'), bErr = document.getElementById('b-err'), bOk = document.getElementById('b-ok'), bSubmit = document.getElementById('b-submit'), bSum = document.getElementById('b-sum');
+  function svc(id){ return svcList.filter(function(s){ return s.id === id; })[0]; }
+  function fillServiceSelect(sel, keep){
+    var v = keep != null ? keep : sel.value;
+    sel.textContent = '';
+    svcList.forEach(function(s){ var o = el('option', null, s.title + ' · ' + s.duration + ' min'); o.value = s.id; sel.appendChild(o); });
+    if(svc(v)) sel.value = v;
+  }
+  function setServices(items){
+    svcList = items.map(function(s){ return { id: s.id, title: s.title, duration: s.duration || 30 }; });
+    fillServiceSelect(bService); fillServiceSelect(document.getElementById('c-service'));
+    renderSlots();
+  }
+  function loadOccupied(){
+    return Store.citas.occupied().then(function(o){ occupied = Array.isArray(o) ? o : []; renderSlots(); }, function(){ occupied = []; renderSlots(); });
+  }
+  // Primer día con horarios libres a partir de hoy
+  function firstOpenDay(){
+    var d = todayH(), s = svc(bService.value), dur = s ? s.duration : 30;
+    for(var i = 0; i <= (CC.daysAhead || 30); i++){
+      var x = addDays(d, i);
+      if(Store.slots(x, dur, occupied).some(function(z){ return z.free; })) return x;
+    }
+    return d;
+  }
+  function renderSlots(){
+    if(!bService.value) return;
+    var s = svc(bService.value), dur = s ? s.duration : 30;
+    if(!bDate.value) bDate.value = firstOpenDay();
+    var prev = (book.querySelector('input[name="b-time"]:checked') || {}).value;
+    var list = Store.slots(bDate.value, dur, occupied);
+    bSlots.textContent = '';
+    var free = 0;
+    list.forEach(function(z, i){
+      var id = 'b-t-' + i, lab = el('label', 'slot' + (z.free ? '' : ' taken'));
+      var r = el('input'); r.type = 'radio'; r.name = 'b-time'; r.value = z.time; r.id = id; r.disabled = !z.free;
+      if(z.free && z.time === prev) r.checked = true;
+      lab.htmlFor = id; lab.appendChild(r); lab.appendChild(document.createTextNode(z.time));
+      if(!z.free) lab.setAttribute('aria-label', z.time + ', ocupado');
+      bSlots.appendChild(lab); if(z.free) free++;
+    });
+    bNote.textContent = !list.length ? 'No hay horarios ese día. Elige otra fecha.' :
+      !free ? 'Ese día ya no tiene horarios libres. Elige otra fecha.' :
+      'Duración aproximada: ' + dur + ' min. Los horarios tachados ya están ocupados.';
+    summary();
+  }
+  function summary(){
+    var s = svc(bService.value), t = (book.querySelector('input[name="b-time"]:checked') || {}).value;
+    bSum.textContent = s && bDate.value && t ? s.title + ' · ' + fmtLong(bDate.value) + ' a las ' + t : '';
+  }
+  bService.addEventListener('change', renderSlots);
+  bDate.addEventListener('change', renderSlots);
+  bSlots.addEventListener('change', summary);
+  bDate.min = todayH(); bDate.max = addDays(todayH(), CC.daysAhead || 30);
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a.book-link[data-service]');
+    if(a && svc(a.dataset.service)){ bService.value = a.dataset.service; renderSlots(); }
+  });
+  if(Store.citas.canBook){
+    document.getElementById('citas-lead').textContent = 'Elige el servicio, el día y la hora. Registramos tu cita y te confirmamos por WhatsApp o llamada.';
+    bSubmit.lastChild.textContent = 'Agendar cita';
+  }
+
+  function b64url(s){ return btoa(String.fromCharCode.apply(null, new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+  function unb64url(s){ s = s.replace(/-/g,'+').replace(/_/g,'/'); var b = atob(s), a = new Uint8Array(b.length); for(var i=0;i<b.length;i++) a[i]=b.charCodeAt(i); return new TextDecoder().decode(a); }
+  function val(id){ return document.getElementById(id).value.trim(); }
+
+  book.addEventListener('submit', function(e){
+    e.preventDefault();
+    bErr.textContent = ''; bOk.hidden = true;
+    var s = svc(bService.value), t = (book.querySelector('input[name="b-time"]:checked') || {}).value;
+    if(!t){ bErr.textContent = 'Elige un horario disponible.'; return; }
+    var data = { type: 'cita', serviceId: s.id, service: s.title, date: bDate.value, time: t, dur: s.duration, status: 'pendiente',
+      owner: val('b-owner'), phone: val('b-phone'), pet: val('b-pet'), species: val('b-species'), notes: val('b-notes'), website: val('b-website') };
+    try { Store.readCita(data); } catch(x){ bErr.textContent = x.message; return; }
+    var when = fmtLong(data.date) + ' a las ' + data.time;
+    if(!Store.citas.canBook){
+      var link = location.origin + location.pathname + '#cita=' + b64url(JSON.stringify({ s: data.serviceId, v: data.service, d: data.date, t: data.time, u: data.dur, o: data.owner, p: data.phone, m: data.pet, e: data.species, n: data.notes }));
+      var msg = 'Hola, Animal Home. Quiero agendar una cita:\n' +
+        '• Servicio: ' + data.service + '\n• Día: ' + when + '\n' +
+        '• Mascota: ' + (data.pet || 'sin nombre') + ' (' + data.species + ')\n' +
+        '• A nombre de: ' + data.owner + ' · ' + data.phone + (data.notes ? '\n• Notas: ' + data.notes : '') +
+        '\n\nPara registrarla en la agenda: ' + link;
+      var url = WA + encodeURIComponent(msg);
+      window.open(url, '_blank', 'noopener');
+      showOk('Te abrimos WhatsApp con tu solicitud para ' + when + '. Envía el mensaje y te confirmamos el horario por ese medio.', url, 'Abrir WhatsApp de nuevo');
+      return;
+    }
+    bSubmit.disabled = true; bErr.textContent = 'Agendando…';
+    Store.citas.request(data).then(function(){
+      bSubmit.disabled = false; bErr.textContent = '';
+      showOk('¡Listo! Registramos tu cita de ' + data.service + ' para ' + when + '. Te confirmaremos por WhatsApp o llamada.',
+        WA + encodeURIComponent('Hola, Animal Home. Acabo de agendar ' + data.service + ' para ' + when + ' a nombre de ' + data.owner + '.'), 'Avisar por WhatsApp');
+      ['b-notes'].forEach(function(id){ document.getElementById(id).value = ''; });
+      loadOccupied();
+    }, function(x){ bSubmit.disabled = false; bErr.textContent = x.message; if(x.status === 409) loadOccupied(); });
+  });
+  function showOk(text, href, label){
+    bOk.textContent = '';
+    bOk.appendChild(el('p', null, text));
+    var a = el('a', 'btn btn-secondary', label); a.href = href; a.target = '_blank'; a.rel = 'noopener';
+    bOk.appendChild(a); bOk.hidden = false; bOk.focus();
+  }
+
+  /* --- Agenda (administrador) --- */
+  var agenda = document.getElementById('agenda'), agDate = document.getElementById('ag-date'), agList = document.getElementById('ag-list');
+  var agPending = document.getElementById('ag-pending'), agSum = document.getElementById('ag-sum');
+  var citas = [];
+  var STLABEL = { 'pendiente': 'Pendiente', 'confirmada': 'Confirmada', 'completada': 'Completada', 'cancelada': 'Cancelada', 'no-asistio': 'No asistió' };
+  function endTime(c){ return Store.toTime(Store.toMin(c.time) + c.dur); }
+  function waTo(phone){ var d = String(phone || '').replace(/\D/g, ''); if(d.length === 10) d = '52' + d; return d; }
+  function citaCard(c){
+    var li = el('li', 'ag-item st-' + (c.type === 'bloqueo' ? 'bloqueo' : c.status));
+    var tm = el('div', 'ag-time', c.time); tm.appendChild(el('small', null, '–' + endTime(c))); li.appendChild(tm);
+    var body = el('div', 'ag-body');
+    var what = el('p', 'ag-what'); what.appendChild(el('strong', null, c.type === 'bloqueo' ? 'Horario bloqueado' : c.service));
+    if(c.type !== 'bloqueo') what.appendChild(chip(STLABEL[c.status] || c.status, 'st'));
+    body.appendChild(what);
+    if(c.type !== 'bloqueo'){
+      var who = el('p', 'ag-who');
+      who.appendChild(document.createTextNode((c.pet ? c.pet + ' (' + c.species + ') · ' : c.species ? c.species + ' · ' : '') + c.owner + ' · '));
+      var tel = el('a', null, c.phone); tel.href = 'tel:' + c.phone.replace(/[^\d+]/g, ''); who.appendChild(tel);
+      body.appendChild(who);
+    }
+    if(c.notes) body.appendChild(el('p', 'ag-notes', c.notes));
+    var act = el('div', 'ag-actions');
+    if(c.type !== 'bloqueo'){
+      var sel = el('select'); sel.setAttribute('aria-label', 'Estado de la cita de las ' + c.time);
+      Store.STATUS.forEach(function(s){ var o = el('option', null, STLABEL[s]); o.value = s; sel.appendChild(o); });
+      sel.value = c.status;
+      sel.addEventListener('change', function(){ saveCita(Object.assign({}, c, { status: sel.value }), c.id).catch(function(e){ alert(e.message); sel.value = c.status; }); });
+      act.appendChild(sel);
+      var msg = c.status === 'cancelada' ?
+        'Hola, ' + c.owner + '. Te escribimos de Animal Home sobre la cita de ' + c.service + ' del ' + fmtLong(c.date) + ' a las ' + c.time + ': quedó cancelada. ¿Quieres que la reagendemos?' :
+        'Hola, ' + c.owner + '. Te confirmamos tu cita en Animal Home: ' + c.service + (c.pet ? ' para ' + c.pet : '') + ' el ' + fmtLong(c.date) + ' a las ' + c.time + '. Te esperamos en Camelia 534, col. Luis Encinas.';
+      act.appendChild(waBtn('WhatsApp', msg, 'Escribir por WhatsApp a ' + c.owner, 'btn btn-wa xs', waTo(c.phone)));
+    }
+    act.appendChild(btn('Editar', 'edit', function(){ openCita(c); }));
+    act.appendChild(btn('Eliminar', 'del', function(){
+      if(!confirm('¿Eliminar ' + (c.type === 'bloqueo' ? 'el bloqueo' : 'la cita de ' + c.owner) + ' de las ' + c.time + '?')) return;
+      busy(true); Store.citas.remove(c.id).then(loadAgenda, function(e){ busy(false); alert(e.message); });
+    }));
+    body.appendChild(act); li.appendChild(body);
+    return li;
+  }
+  function busy(on){ agenda.classList.toggle('busy', on); }
+  function renderAgenda(){
+    var d = agDate.value;
+    var day = citas.filter(function(c){ return c.date === d; }).sort(function(a, b){ return a.time < b.time ? -1 : 1; });
+    agList.textContent = '';
+    day.forEach(function(c){ agList.appendChild(citaCard(c)); });
+    if(!day.length) agList.appendChild(el('li', 'ag-empty', 'No hay citas este día.'));
+    var n = day.filter(function(c){ return c.type !== 'bloqueo' && c.status !== 'cancelada'; }).length;
+    var p = day.filter(function(c){ return c.status === 'pendiente' && c.type !== 'bloqueo'; }).length;
+    agSum.textContent = fmtLong(d) + ' · ' + n + (n === 1 ? ' cita' : ' citas') + (p ? ' · ' + p + ' por confirmar' : '');
+    var t = todayH();
+    var pend = citas.filter(function(c){ return c.type !== 'bloqueo' && c.status === 'pendiente' && c.date >= t; })
+      .sort(function(a, b){ return (a.date + a.time) < (b.date + b.time) ? -1 : 1; });
+    agPending.textContent = '';
+    pend.forEach(function(c){
+      var li = el('li'), b2 = btn(fmtLong(c.date) + ' · ' + c.time, 'linkish', function(){ agDate.value = c.date; renderAgenda(); agList.scrollIntoView({ block: 'nearest' }); });
+      li.appendChild(b2); li.appendChild(document.createTextNode(' — ' + c.service + ' · ' + c.owner)); agPending.appendChild(li);
+    });
+    if(!pend.length) agPending.appendChild(el('li', 'muted', 'No hay citas pendientes.'));
+  }
+  function loadAgenda(){
+    agenda.hidden = !isAdmin();
+    if(!isAdmin()) return Promise.resolve();
+    if(!agDate.value) agDate.value = todayH();
+    busy(true);
+    return Store.citas.list().then(function(list){
+      busy(false); citas = Array.isArray(list) ? list : []; renderAgenda();
+      occupied = citas.filter(function(c){ return Store.isActive(c) && c.date >= todayH(); }).map(function(c){ return { date: c.date, time: c.time, dur: c.dur }; });
+      renderSlots();
+    }, function(e){ busy(false); agSum.textContent = e.message; if(e.status === 401){ Store.logout(); load(); } });
+  }
+  function saveCita(data, id){
+    busy(true);
+    return Store.citas.save(data, id).then(function(r){ return loadAgenda().then(function(){ return r; }); }, function(e){ busy(false); throw e; });
+  }
+  document.getElementById('ag-prev').addEventListener('click', function(){ agDate.value = addDays(agDate.value || todayH(), -1); renderAgenda(); });
+  document.getElementById('ag-next').addEventListener('click', function(){ agDate.value = addDays(agDate.value || todayH(), 1); renderAgenda(); });
+  document.getElementById('ag-today').addEventListener('click', function(){ agDate.value = todayH(); renderAgenda(); });
+  agDate.addEventListener('change', function(){ if(agDate.value) renderAgenda(); });
+  document.getElementById('ag-new').addEventListener('click', function(){ openCita(null, { type: 'cita', date: agDate.value }); });
+  document.getElementById('ag-block').addEventListener('click', function(){ openCita(null, { type: 'bloqueo', date: agDate.value }); });
 
   /* --- Campo de foto (reutilizable) --- */
   function photoField(prefix){
@@ -232,12 +429,12 @@
       if(input.files[0]){ objUrl = URL.createObjectURL(input.files[0]); pimg.src = objUrl; pv.hidden = false; rm.checked = false; rm.parentNode.hidden = true; }
       else show(current);
     });
-    function show(url){ current = url || ''; input.value = ''; rm.checked = false; rm.parentNode.hidden = false; pv.hidden = !current; if(current) pimg.src = current; }
+    function show(url){ current = url || ''; input.value = ''; rm.checked = false; rm.parentNode.hidden = false; pv.hidden = !current; if(current) pimg.src = Store.imgSrc(current); }
     return {
       set: show,
       // Devuelve la URL final de la foto: sube la nueva si hay, '' si se quitó, o la actual.
       value: function(){
-        if(input.files[0]) return upload(input.files[0]);
+        if(input.files[0]) return shrink(input.files[0]).then(Store.uploadImage);
         return Promise.resolve(rm.checked ? '' : current);
       }
     };
@@ -258,39 +455,61 @@
       im.src = u;
     });
   }
-  function upload(file){
-    return shrink(file).then(function(b){
-      return api('/api/img', { method: 'POST', headers: hdr({ 'content-type': b.type }), body: b });
-    }).then(function(j){ return j.url; });
-  }
 
   /* --- Diálogos --- */
-  var dLogin = document.getElementById('dlg-login'), dPromo = document.getElementById('dlg-promo'), dItem = document.getElementById('dlg-service');
-  [dLogin, dPromo, dItem].forEach(function(d){
+  var dLogin = document.getElementById('dlg-login'), dPromo = document.getElementById('dlg-promo'), dItem = document.getElementById('dlg-service'), dCita = document.getElementById('dlg-cita');
+  [dLogin, dPromo, dItem, dCita].forEach(function(d){
     d.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', function(){ d.close(); }); });
   });
   var promoPhoto = photoField('p'), itemPhoto = photoField('s');
 
+  // Acceso: contraseña (Netlify) o token de GitHub + clave de la agenda (GitHub Pages)
+  [].forEach.call(dLogin.querySelectorAll('[data-backend]'), function(b){
+    var on = b.dataset.backend === Store.backend;
+    b.hidden = !on;
+    [].forEach.call(b.querySelectorAll('input[data-req]'), function(i){ i.required = on; });
+  });
+  var pendingCita = null;
+  function afterLogin(){
+    load().then(function(){
+      if(pendingCita){ var p = pendingCita; pendingCita = null; openCita(null, p); }
+    });
+    document.getElementById('citas').scrollIntoView();
+  }
   function openLogin(e){
     if(e) e.preventDefault();
-    if(isAdmin()){ load(); document.getElementById('promociones').scrollIntoView(); return; }
+    if(isAdmin()){ afterLogin(); return; }
     document.getElementById('login-err').textContent = '';
     dLogin.showModal();
   }
+  function readHash(){
+    if(location.hash === '#admin') return openLogin();
+    if(location.hash.indexOf('#cita=') === 0){
+      try {
+        var j = JSON.parse(unb64url(location.hash.slice(6)));
+        pendingCita = { type: 'cita', serviceId: j.s, service: j.v, date: j.d, time: j.t, dur: j.u, owner: j.o, phone: j.p, pet: j.m, species: j.e, notes: j.n, status: 'confirmada' };
+      } catch(x){ pendingCita = null; }
+      history.replaceState(null, '', location.pathname);
+      if(pendingCita) openLogin();
+    }
+  }
   document.getElementById('admin-link').addEventListener('click', openLogin);
-  if(location.hash === '#admin') openLogin();
-  window.addEventListener('hashchange', function(){ if(location.hash === '#admin') openLogin(); });
+  window.addEventListener('hashchange', readHash);
 
   document.getElementById('form-login').addEventListener('submit', function(e){
     e.preventDefault();
-    var v = document.getElementById('pw').value, err = document.getElementById('login-err');
+    var err = document.getElementById('login-err');
     err.textContent = 'Verificando…';
-    api('/api/promos?all=1', { headers: { 'x-admin-password': v }, cache: 'no-store' }).then(function(){
-      setPw(v); dLogin.close(); document.getElementById('pw').value = '';
-      load(); document.getElementById('promociones').scrollIntoView();
-    }, function(e){ err.textContent = e.status === 401 ? 'Contraseña incorrecta.' : 'No se pudo conectar con el servidor de promociones.'; });
+    Store.login({ password: document.getElementById('pw').value, token: document.getElementById('gh-token').value,
+      passphrase: document.getElementById('ag-key').value, remember: document.getElementById('gh-remember').checked })
+      .then(function(r){
+        dLogin.close(); ['pw', 'gh-token', 'ag-key'].forEach(function(id){ document.getElementById(id).value = ''; });
+        if(location.hash === '#admin') history.replaceState(null, '', location.pathname);
+        if(r && r.firstTime) alert('Listo. La clave que escribiste quedó como clave de la agenda. Guárdala en un lugar seguro: sin ella no se pueden leer las citas.');
+        afterLogin();
+      }, function(x){ err.textContent = x.status === 401 && Store.backend === 'netlify' ? 'Contraseña incorrecta.' : x.message; });
   });
-  document.getElementById('admin-exit').addEventListener('click', function(){ setPw(''); if(location.hash === '#admin') history.replaceState(null, '', location.pathname); load(); });
+  document.getElementById('admin-exit').addEventListener('click', function(){ Store.logout(); citas = []; load(); });
 
   var editingPromo = null;
   var fStart = document.getElementById('p-start'), fEnd = document.getElementById('p-end');
@@ -311,22 +530,21 @@
   fStart.addEventListener('change', function(){ fEnd.min = fStart.value; if(fEnd.value && fEnd.value < fStart.value) fEnd.value = fStart.value; });
   document.getElementById('form-promo').addEventListener('submit', function(e){
     e.preventDefault();
-    var err = document.getElementById('promo-err'), btn = document.getElementById('promo-save');
-    var data = { title: document.getElementById('p-title').value.trim(), description: document.getElementById('p-desc').value.trim(),
-      price: document.getElementById('p-price').value, start: fStart.value, end: fEnd.value };
+    var err = document.getElementById('promo-err'), b = document.getElementById('promo-save');
+    var data = { title: val('p-title'), description: val('p-desc'), price: val('p-price'), start: fStart.value, end: fEnd.value };
     if(!data.title){ err.textContent = 'Escribe el nombre de la promoción.'; return; }
     if(data.price === ''){ err.textContent = 'Escribe el precio de la promoción.'; return; }
     if(!data.start || !data.end){ err.textContent = 'Indica la fecha de inicio y la de terminación.'; return; }
     if(data.end < data.start){ err.textContent = 'La fecha de terminación no puede ser antes de la de inicio.'; return; }
-    btn.disabled = true; err.textContent = 'Guardando…';
+    b.disabled = true; err.textContent = 'Guardando…';
     promoPhoto.value().then(function(url){
       data.image = url;
-      var ed = editingPromo;
-      return api('/api/promos' + (ed ? '?id=' + encodeURIComponent(ed.id) : ''), { method: ed ? 'PUT' : 'POST', headers: hdr({ 'content-type': 'application/json' }), body: JSON.stringify(data) });
-    }).then(function(){ btn.disabled = false; dPromo.close(); loadPromos(); }, function(e2){ btn.disabled = false; err.textContent = e2.message; });
+      return editingPromo ? Store.update('promos', editingPromo.id, data) : Store.create('promos', data);
+    }).then(function(){ b.disabled = false; dPromo.close(); loadPromos(); }, function(e2){ b.disabled = false; err.textContent = e2.message; });
   });
 
   var editing = { cat: null, item: null };
+  var durWrap = document.getElementById('s-dur-wrap');
   function openItem(cat, it){
     editing = { cat: cat, item: it || null };
     var n = cat.o.noun;
@@ -337,23 +555,92 @@
     document.getElementById('s-title').value = it ? it.title : '';
     document.getElementById('s-desc').value = it ? (it.description || '') : '';
     document.getElementById('s-price').value = it && it.price != null ? it.price : '';
+    durWrap.hidden = cat.o.kind !== 'services';
+    document.getElementById('s-dur').value = it && it.duration ? it.duration : 30;
     itemPhoto.set(it ? it.image : '');
     dItem.showModal();
   }
   document.getElementById('form-service').addEventListener('submit', function(e){
     e.preventDefault();
     var cat = editing.cat, n = cat.o.noun;
-    var err = document.getElementById('service-err'), btn = document.getElementById('service-save');
-    var data = { title: document.getElementById('s-title').value.trim(), description: document.getElementById('s-desc').value.trim(), price: document.getElementById('s-price').value };
+    var err = document.getElementById('service-err'), b = document.getElementById('service-save');
+    var data = { title: val('s-title'), description: val('s-desc'), price: val('s-price') };
+    if(cat.o.kind === 'services') data.duration = val('s-dur');
     if(!data.title){ err.textContent = 'Escribe el nombre del ' + n + '.'; return; }
     if(data.price === ''){ err.textContent = 'Escribe el precio del ' + n + '.'; return; }
-    btn.disabled = true; err.textContent = 'Guardando…';
+    b.disabled = true; err.textContent = 'Guardando…';
     itemPhoto.value().then(function(url){
       data.image = url;
-      var ed = editing.item;
-      return api(cat.o.api + (ed ? '?id=' + encodeURIComponent(ed.id) : ''), { method: ed ? 'PUT' : 'POST', headers: hdr({ 'content-type': 'application/json' }), body: JSON.stringify(data) });
-    }).then(function(){ btn.disabled = false; dItem.close(); cat.load(); }, function(e2){ btn.disabled = false; err.textContent = e2.message; });
+      return editing.item ? Store.update(cat.o.kind, editing.item.id, data) : Store.create(cat.o.kind, data);
+    }).then(function(){ b.disabled = false; dItem.close(); cat.load(); }, function(e2){ b.disabled = false; err.textContent = e2.message; });
   });
 
+  /* --- Diálogo de cita (administrador) --- */
+  var editingCita = null;
+  var cType = dCita.querySelectorAll('input[name="c-type"]'), cService = document.getElementById('c-service'), cDate = document.getElementById('c-date');
+  var cTime = document.getElementById('c-time'), cDur = document.getElementById('c-dur');
+  function cTypeVal(){ return (dCita.querySelector('input[name="c-type"]:checked') || {}).value || 'cita'; }
+  function syncType(){
+    var t = cTypeVal();
+    [].forEach.call(dCita.querySelectorAll('[data-only="cita"]'), function(x){ x.hidden = t !== 'cita'; });
+    document.getElementById('c-notes-label').textContent = t === 'cita' ? 'Notas' : 'Motivo (opcional)';
+  }
+  function fillTimes(keep){
+    cTime.textContent = '';
+    var d = cDate.value; if(!d) return;
+    var hours = (CFG.hours || {})[new Date(d + 'T12:00:00Z').getUTCDay()] || [], step = CC.slotMinutes || 30, dur = +cDur.value || 30;
+    var cap = CC.capacity || 1, times = [];
+    hours.forEach(function(r){ for(var m = r[0]*60; m < r[1]*60; m += step) times.push(Store.toTime(m)); });
+    if(keep && times.indexOf(keep) < 0){ times.push(keep); times.sort(); }
+    times.forEach(function(t){
+      var s = Store.toMin(t);
+      var n = citas.filter(function(c){ return c !== editingCita && Store.isActive(c) && c.date === d && Store.toMin(c.time) < s + dur && s < Store.toMin(c.time) + c.dur; }).length;
+      var o = el('option', null, t + (n >= cap ? ' · ocupado' : '')); o.value = t; cTime.appendChild(o);
+    });
+    if(keep) cTime.value = keep;
+    if(!times.length){ var o = el('option', null, 'Cerrado ese día'); o.value = ''; cTime.appendChild(o); }
+  }
+  function openCita(c, pre){
+    editingCita = c || null; var v = c || pre || {};
+    document.getElementById('form-cita').reset();
+    document.getElementById('cita-err').textContent = '';
+    document.getElementById('dlg-cita-title').textContent = c ? (c.type === 'bloqueo' ? 'Editar bloqueo' : 'Editar cita') : (v.type === 'bloqueo' ? 'Bloquear horario' : 'Nueva cita');
+    [].forEach.call(cType, function(r){ r.checked = r.value === (v.type || 'cita'); });
+    fillServiceSelect(cService);
+    if(v.serviceId && svc(v.serviceId)) cService.value = v.serviceId;
+    cDate.value = v.date || agDate.value || todayH();
+    var s0 = svc(cService.value);
+    cDur.value = v.dur || (v.type === 'bloqueo' ? 60 : (s0 ? s0.duration : 30));
+    document.getElementById('c-status').value = v.status || 'confirmada';
+    document.getElementById('c-owner').value = v.owner || '';
+    document.getElementById('c-phone').value = v.phone || '';
+    document.getElementById('c-pet').value = v.pet || '';
+    document.getElementById('c-species').value = v.species || 'Perro';
+    document.getElementById('c-notes').value = v.notes || '';
+    fillTimes(v.time);
+    syncType();
+    document.getElementById('cita-save').textContent = c ? 'Guardar cambios' : 'Guardar en la agenda';
+    dCita.showModal();
+  }
+  [].forEach.call(cType, function(r){ r.addEventListener('change', syncType); });
+  cService.addEventListener('change', function(){ var s = svc(cService.value); if(s) cDur.value = s.duration; fillTimes(cTime.value); });
+  cDate.addEventListener('change', function(){ fillTimes(cTime.value); });
+  cDur.addEventListener('change', function(){ fillTimes(cTime.value); });
+  document.getElementById('form-cita').addEventListener('submit', function(e){
+    e.preventDefault();
+    var err = document.getElementById('cita-err'), b = document.getElementById('cita-save'), t = cTypeVal(), s = svc(cService.value);
+    var data = { type: t, serviceId: t === 'cita' && s ? s.id : '', service: t === 'cita' && s ? s.title : 'Horario bloqueado', date: cDate.value, time: cTime.value, dur: cDur.value,
+      status: t === 'cita' ? document.getElementById('c-status').value : 'confirmada',
+      owner: t === 'cita' ? val('c-owner') : '', phone: t === 'cita' ? val('c-phone') : '', pet: t === 'cita' ? val('c-pet') : '', species: t === 'cita' ? val('c-species') : '', notes: val('c-notes') };
+    try { Store.readCita(data); } catch(x){ err.textContent = x.message; return; }
+    if(/ocupado$/.test(cTime.options[cTime.selectedIndex].textContent) && !confirm('Ese horario ya está ocupado. ¿Guardar de todos modos?')) return;
+    b.disabled = true; err.textContent = 'Guardando…';
+    saveCita(data, editingCita && editingCita.id).then(function(){ b.disabled = false; dCita.close(); agDate.value = data.date; renderAgenda(); },
+      function(x){ b.disabled = false; err.textContent = x.message; });
+  });
+
+  fillServiceSelect(bService);
+  renderSlots();
   load();
+  readHash();
 })();

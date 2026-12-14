@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://animal-home.netlify.app/sitemap.xml
+Sitemap: https://yoshio28.github.io/Animal-Home/sitemap.xml

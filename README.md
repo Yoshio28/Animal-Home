@@ -2,25 +2,57 @@
 
 Sitio de una página para Animal Home (Camelia 534, Luis Encinas, Hermosillo, Son.).
 Mismas funciones que el sitio de Haros Veterinaria, con el estilo "cuaderno blanco"
-(fondo blanco, titulares en peso 400, un solo acento: el azul del logotipo `#0272ba`).
+(fondo blanco, titulares en peso 400, un solo acento: el azul del logotipo `#0272ba`),
+más un sistema de citas.
 
 ## Funciones
 - Navbar fijo con menú para celular y sección activa.
-- Hero con video en loop (perro y gato en línea) y calificación de Google (4,3 · 55 reseñas).
-- Servicios, promociones y tienda de accesorios **administrables** (Netlify Functions + Blobs).
-- Promociones con fecha de inicio y fin; se eliminan solas al vencer (función programada diaria).
-- Fotos subidas desde el panel (se reducen en el navegador antes de subir).
-- Sección de estética con agenda por WhatsApp.
+- Hero con video en loop y calificación de Google (4,3 · 55 reseñas).
+- Servicios, promociones y tienda de accesorios **administrables**, con fotos.
+- Promociones con fecha de inicio y fin; las vencidas dejan de mostrarse y se borran.
+- **Citas**: el cliente elige servicio, día y hora (solo se muestran horarios libres, según el
+  horario de atención y la duración de cada servicio).
+- **Agenda del administrador**: vista por día, estados (pendiente, confirmada, completada,
+  cancelada, no asistió), crear/editar/eliminar citas, bloquear horarios, lista de pendientes
+  y botón para escribirle al cliente por WhatsApp con la confirmación.
 - Horario con el día actual y estado "Abierto / Cerrado" en hora de Hermosillo.
-- Mapa, cómo llegar, llamada y WhatsApp en cada sección.
 
-## Publicar en Netlify
-1. Conecta este repositorio en Netlify (publica la carpeta raíz, sin comando de build).
-2. En *Site configuration → Environment variables* crea `ADMIN_PASSWORD`.
-3. Cambia `https://animal-home.netlify.app` en `index.html`, `robots.txt` y `sitemap.xml`
-   por el dominio real del sitio.
+## Dónde se guardan los datos
+`assets/config.js` elige el *backend*:
 
-## Administrar
-Abre `/#admin` (o el enlace "Administrar promociones" del pie de página) y escribe la contraseña.
-Los precios iniciales de servicios y accesorios son de ejemplo y se marcan como
-"Precio de ejemplo" en modo administrador hasta que se editen.
+| | GitHub Pages (`backend: "github"`, actual) | Netlify (`backend: "netlify"`) |
+|---|---|---|
+| Servicios, accesorios, promociones | `data/*.json` en este repositorio | Netlify Blobs (`/api/...`) |
+| Fotos subidas | `assets/uploads/` | Netlify Blobs (`/api/img`) |
+| Citas | `data/citas.enc.json`, **cifrado** (AES-256-GCM) con la clave de la agenda | Netlify Blobs (`/api/citas`) |
+| Horarios ocupados (sin datos personales) | `data/agenda.json` | `/api/citas` |
+| Cómo agenda el cliente | Envía la solicitud por WhatsApp; el mensaje trae un enlace que abre la cita ya llenada en la agenda | La cita se registra sola como "pendiente" |
+| Acceso de administrador | Token de GitHub + clave de la agenda | Contraseña `ADMIN_PASSWORD` |
+
+El repositorio es público: por eso los datos de las citas (nombres, teléfonos, notas) se
+guardan cifrados y en `data/agenda.json` solo quedan fecha, hora y duración.
+
+## Publicar en GitHub Pages
+1. En el repositorio: *Settings → Pages → Build and deployment → Source: Deploy from a branch*,
+   y elige la rama principal y la carpeta `/ (root)`.
+2. El sitio queda en `https://yoshio28.github.io/Animal-Home/`.
+3. Crea un token para administrar: *GitHub → Settings → Developer settings → Fine-grained tokens*,
+   con acceso **solo a este repositorio** y permiso **Contents: Read and write**.
+4. Entra a `…/Animal-Home/#admin` (o "Administrar el sitio" en el pie de página), pega el token y
+   escribe una **clave de la agenda** (mínimo 8 caracteres). La primera vez esa clave queda fija:
+   guárdala, sin ella no se pueden leer las citas.
+
+Cada cambio del administrador es un commit en la rama principal; GitHub Pages lo publica en
+aproximadamente un minuto (el administrador ve el cambio al instante).
+
+## Mudar a Netlify
+1. Conecta el repositorio en Netlify (carpeta raíz, sin comando de build).
+2. Crea la variable `ADMIN_PASSWORD`.
+3. En `assets/config.js` cambia `backend` a `"netlify"`.
+4. Cambia `https://yoshio28.github.io/Animal-Home` en `index.html`, `robots.txt` y `sitemap.xml`
+   por el dominio nuevo.
+5. Servicios y accesorios arrancan con los valores de `netlify/functions/*.mjs`; las promociones,
+   fotos subidas y citas guardadas en GitHub no se copian solas.
+
+El horario de atención y las reglas de las citas están en `assets/config.js`
+(y en `netlify/functions/citas.mjs` para Netlify).

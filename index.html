@@ -6,7 +6,7 @@
 <title>Animal Home · Clínica y estética veterinaria en Hermosillo</title>
 <meta name="claude:search" content="Sitio web de una página para una clínica y estética veterinaria: video en loop de un perro y un gato en línea, servicios, estética (baño y corte), tienda de accesorios, promociones con fechas que el negocio administra, horario con el día actual y mapa. Botones de WhatsApp en cada sección. Estilo de cuaderno blanco con un solo acento azul. Landing page de negocio local.">
 <meta name="description" content="Animal Home, clínica y estética veterinaria en Camelia 534, col. Luis Encinas, Hermosillo, Sonora. Lunes a sábado 8–20 h, domingo 9–17 h. Tel. 662 216 4455.">
-<link rel="canonical" href="https://animal-home.netlify.app/">
+<link rel="canonical" href="https://yoshio28.github.io/Animal-Home/">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -17,15 +17,15 @@
 <meta property="og:site_name" content="Animal Home">
 <meta property="og:title" content="Animal Home · Clínica y estética veterinaria en Hermosillo">
 <meta property="og:description" content="Consulta, vacunas y estética para perros y gatos en Camelia 534, Hermosillo. Llama al 662 216 4455.">
-<meta property="og:url" content="https://animal-home.netlify.app/">
-<meta property="og:image" content="https://animal-home.netlify.app/assets/og.png">
+<meta property="og:url" content="https://yoshio28.github.io/Animal-Home/">
+<meta property="og:image" content="https://yoshio28.github.io/Animal-Home/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logotipo de Animal Home, clínica y estética veterinaria">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Animal Home · Clínica y estética veterinaria en Hermosillo">
 <meta name="twitter:description" content="Clínica y estética veterinaria para perros y gatos en Hermosillo. Tel. 662 216 4455.">
-<meta name="twitter:image" content="https://animal-home.netlify.app/assets/og.png">
+<meta name="twitter:image" content="https://yoshio28.github.io/Animal-Home/assets/og.png">
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/hero-poster.webp" as="image" type="image/webp" fetchpriority="high">
@@ -35,9 +35,9 @@
   "@context": "https://schema.org",
   "@type": "VeterinaryCare",
   "name": "Animal Home Clínica Veterinaria",
-  "url": "https://animal-home.netlify.app/",
-  "image": "https://animal-home.netlify.app/assets/og.png",
-  "logo": "https://animal-home.netlify.app/assets/logo.webp",
+  "url": "https://yoshio28.github.io/Animal-Home/",
+  "image": "https://yoshio28.github.io/Animal-Home/assets/og.png",
+  "logo": "https://yoshio28.github.io/Animal-Home/assets/logo.webp",
   "telephone": "+52 662 216 4455",
   "address": {
     "@type": "PostalAddress",
@@ -275,7 +275,7 @@ dialog .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 .err{color:#b3261e;font-size:14px;min-height:1.4em;margin-top:var(--space-3)}
 
 /* Horario + Ubicación */
-.visit .panel{background:var(--color-surface);border-color:var(--color-fog)}
+.visit .panel{background:var(--color-bg);border-color:var(--color-fog)}
 .visit .col-a{grid-column:1/span 6}
 .visit .col-b{grid-column:7/span 6}
 .panel{background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius);padding:var(--space-32);height:100%}
@@ -305,6 +305,84 @@ footer a:hover{color:var(--color-ink);text-decoration:underline}
 footer ul{list-style:none;margin:0;padding:0}
 footer .brand{margin-bottom:6px}
 .copy{grid-column:1/-1;padding-top:var(--space-5);border-top:1px solid var(--color-fog)}
+
+/* Admin */
+.admin-strip{position:sticky;top:64px;z-index:40;background:#fffbea;border-bottom:1px solid #f3dd94;font-size:13px}
+.admin-strip .container{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:44px}
+.admin-strip[hidden]{display:none}
+.btn.xs{min-height:40px;padding:0 14px;font-size:13px}
+.check{display:flex!important;align-items:center;gap:8px;font-weight:400!important}
+.check input{width:20px!important;min-height:20px!important;height:20px}
+
+/* Citas */
+.book-link{margin-top:var(--space-2);align-self:flex-start;font-size:14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--space-6);padding:var(--space-32)}
+.book fieldset{border:0;margin:0;padding:0;min-width:0}
+.book legend{font-family:var(--font-display);font-size:var(--step-2);line-height:1.2;padding:0;margin-bottom:var(--space-2);display:flex;align-items:center;gap:12px}
+.book .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--color-accent);color:var(--color-accent-ink);font-family:var(--font-body);font-size:14px;font-weight:700}
+.book label,.book .lbl{display:block;font-size:14px;font-weight:700;margin:var(--space-4) 0 6px}
+.form-input,.book input,.book select,.book textarea,dialog select{width:100%;font:inherit;font-size:16px;letter-spacing:var(--tracking);color:var(--color-ink);background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-btn);padding:11px 14px;min-height:44px}
+.book input:focus,.book select:focus,.book textarea:focus,dialog select:focus{outline:2px solid var(--color-accent);outline-offset:1px}
+.book .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-3)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.book .slot{position:relative;margin:0;display:grid;place-items:center;min-height:44px;border:1px solid var(--color-border);border-radius:var(--radius-btn);font-weight:400;font-variant-numeric:tabular-nums;cursor:pointer;background:#fff;transition:border-color calc(var(--dur)/2) var(--ease)}
+.book .slot input{position:absolute;opacity:0;pointer-events:none;width:1px;min-height:0;height:1px}
+.book .slot:hover{border-color:var(--color-ink)}
+.book .slot:has(input:checked){border-color:var(--color-accent);box-shadow:inset 0 0 0 1px var(--color-accent);color:var(--color-accent-ink);font-weight:700}
+.book .slot:has(input:focus-visible){outline:2px solid var(--color-accent-ink);outline-offset:2px}
+.book .slot.taken{color:var(--color-icon);text-decoration:line-through;background:var(--color-surface);border-color:var(--color-fog);cursor:not-allowed}
+.book .sum{margin-top:var(--space-5);font-weight:700;min-height:1.7em}
+.book .btn-wa{margin-top:var(--space-3)}
+.book .ok{margin-top:var(--space-4);padding:var(--space-4);border:1px solid var(--color-border);border-left:3px solid var(--color-accent);border-radius:var(--radius-btn);display:flex;flex-direction:column;gap:var(--space-3);align-items:flex-start}
+.book .ok[hidden]{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.agenda{margin-bottom:var(--space-6);border-color:var(--color-accent)}
+.agenda[hidden]{display:none}
+.agenda.busy{opacity:.6;pointer-events:none}
+.ag-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3)}
+.ag-head h3{font-family:var(--font-display);font-weight:400;font-size:var(--step-2);letter-spacing:0}
+.ag-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ag-tools input{font:inherit;font-size:15px;color:var(--color-ink);border:1px solid var(--color-border);border-radius:var(--radius-btn);padding:8px 10px;min-height:40px}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--color-border);background:#fff;font-size:22px;line-height:1;color:var(--color-ink);cursor:pointer}
+.icon-btn:hover{border-color:var(--color-ink)}
+.ag-sum{margin-top:var(--space-4);color:var(--color-ink-muted);font-size:14px}
+.ag-sum::first-letter{text-transform:uppercase}
+.ag-list{list-style:none;margin:var(--space-3) 0 0;padding:0}
+.ag-item{display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--space-4);padding:var(--space-4) 0;border-top:1px solid var(--color-fog)}
+.ag-time{font-family:var(--font-display);font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+.ag-time small{display:block;font-family:var(--font-body);font-size:13px;color:var(--color-ink-muted)}
+.ag-what{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.ag-what .chip{margin-left:4px}
+.ag-who,.ag-notes{font-size:14px;color:var(--color-ink-muted);line-height:1.6}
+.ag-notes{font-style:italic}
+.ag-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:var(--space-2)}
+.ag-actions select{font:inherit;font-size:14px;border:1px solid var(--color-border);border-radius:var(--radius-btn);padding:6px 8px;min-height:40px;background:#fff;color:var(--color-ink)}
+.ag-actions .edit,.ag-actions .del{margin:0}
+.ag-empty{padding:var(--space-4) 0;border-top:1px solid var(--color-fog);color:var(--color-ink-muted)}
+.st-confirmada .chip.st{border-color:var(--color-accent);color:var(--color-accent-ink)}
+.st-pendiente .chip.st{border-color:#fcb827;background:#fff7e0;color:#6b4a00}
+.st-cancelada,.st-no-asistio{opacity:.6}
+.st-cancelada strong{text-decoration:line-through}
+.st-bloqueo{background:repeating-linear-gradient(-45deg,transparent 0 8px,var(--color-surface) 8px 16px)}
+.ag-pending{margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--color-fog)}
+.ag-pending h4{margin:0 0 var(--space-2);font-size:14px}
+.ag-pending ul{list-style:none;margin:0;padding:0;font-size:14px}
+.ag-pending li{min-height:36px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.linkish{background:none;border:0;padding:0;font:inherit;color:var(--color-accent-ink);text-decoration:underline;cursor:pointer;min-height:36px}
+.btn-wa.xs{min-height:36px;padding:0 12px;font-size:13px}
+.seg{display:flex;gap:8px;margin-top:var(--space-2)}
+.seg label{margin:0!important;display:flex;align-items:center;gap:8px;font-weight:400!important;border:1px solid var(--color-border);border-radius:var(--radius-pill);padding:6px 14px;min-height:40px;cursor:pointer}
+.seg input{width:18px!important;min-height:18px!important;height:18px;margin:0}
+[data-only][hidden],#s-dur-wrap[hidden],[data-backend][hidden]{display:none}
+@media (max-width:860px){
+  .book{grid-template-columns:1fr;gap:var(--space-5);padding:var(--space-5)}
+}
+@media (max-width:520px){
+  .book .row2{grid-template-columns:1fr;gap:0}
+  .ag-item{grid-template-columns:64px minmax(0,1fr);gap:var(--space-3)}
+  .ag-time{font-size:18px}
+}
 
 /* Reveals */
 .js .reveal{opacity:0;transform:translate3d(0,24px,0);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
@@ -364,12 +442,14 @@ footer .brand{margin-bottom:6px}
         <li><a href="#estetica">Estética</a></li>
         <li><a href="#promociones">Promociones</a></li>
         <li><a href="#tienda">Tienda</a></li>
+        <li><a href="#citas">Citas</a></li>
         <li><a href="#visitanos">Horario</a></li>
         <li><a class="nav-tel" href="tel:+526622164455">662 216 4455</a></li>
       </ul>
     </div>
   </nav>
 </header>
+<div class="admin-strip" id="admin-strip" hidden><div class="container"><span><strong>Modo administrador</strong> · los cambios se publican en el sitio</span><a href="#citas">Agenda de citas</a><button class="btn btn-secondary xs" type="button" id="admin-exit">Salir</button></div></div>
 
 <main id="main">
   <!-- HERO -->
@@ -394,9 +474,9 @@ footer .brand{margin-bottom:6px}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
           Llamar · 662 216 4455
         </a>
-        <a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Animal%20Home%20Cl%C3%ADnica%20Veterinaria%2C%20Camelia%20534%2C%20Luis%20Encinas%2C%2083180%20Hermosillo%2C%20Son." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
-          Cómo llegar
+        <a class="btn btn-secondary" href="#citas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM4 10h16M8.5 3v4M15.5 3v4M9 14.5l2 2 4-4"/></svg>
+          Agendar cita
         </a>
         <a class="btn btn-wa" href="https://wa.me/526622164455?text=Hola%2C%20Animal%20Home.%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>WhatsApp</a>
       </div>
@@ -472,33 +552,37 @@ footer .brand{margin-bottom:6px}
         <button class="btn btn-primary" type="button" id="add-service">+ Agregar servicio</button>
       </div>
       <div class="cards" id="serv-list">
-        <article class="card reveal" data-id="consulta">
+        <article class="card reveal" data-id="consulta" data-duration="30">
           <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 6v10a8 8 0 0 0 16 0V6M10 6h-3M26 6h3M18 24v4a7 7 0 0 0 14 0v-4"/><circle cx="32" cy="21" r="3"/></svg>
           <h3>Consulta</h3>
           <p>Revisión de tu mascota y orientación clara sobre lo que necesita.</p>
           <p class="price">$350 <small>MXN</small></p>
           <a class="btn btn-wa sm" href="https://wa.me/526622164455?text=Hola%2C%20Animal%20Home.%20Quiero%20informaci%C3%B3n%20sobre%3A%20Consulta." target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp sobre Consulta"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>Preguntar</a>
+          <a class="book-link" href="#citas" data-service="consulta" aria-label="Agendar cita de Consulta">Agendar cita</a>
         </article>
-        <article class="card reveal d1" data-id="preventiva">
+        <article class="card reveal d1" data-id="preventiva" data-duration="30">
           <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M27 5l8 8M31 9L15 25l-6 1 1-6L26 4M13 21l6 6M6 34l5-5"/></svg>
           <h3>Medicina preventiva</h3>
           <p>Vacunas, desparasitación y revisiones para mantenerla sana.</p>
           <p class="price">$250 <small>MXN</small></p>
           <a class="btn btn-wa sm" href="https://wa.me/526622164455?text=Hola%2C%20Animal%20Home.%20Quiero%20informaci%C3%B3n%20sobre%3A%20Medicina%20preventiva." target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp sobre Medicina preventiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>Preguntar</a>
+          <a class="book-link" href="#citas" data-service="preventiva" aria-label="Agendar cita de Medicina preventiva">Agendar cita</a>
         </article>
-        <article class="card reveal d2" data-id="estetica">
+        <article class="card reveal d2" data-id="estetica" data-duration="90">
           <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="10" cy="29" r="5"/><circle cx="30" cy="29" r="5"/><path d="M13.5 25.5L30 6M26.5 25.5L10 6"/><circle cx="20" cy="16.3" r="1"/></svg>
           <h3>Estética</h3>
           <p>Baño, corte de pelo, uñas y limpieza de oídos, en la misma clínica.</p>
           <p class="price">$300 <small>MXN</small></p>
           <a class="btn btn-wa sm" href="https://wa.me/526622164455?text=Hola%2C%20Animal%20Home.%20Quiero%20informaci%C3%B3n%20sobre%3A%20Est%C3%A9tica." target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp sobre Estética"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>Preguntar</a>
+          <a class="book-link" href="#citas" data-service="estetica" aria-label="Agendar cita de Estética">Agendar cita</a>
         </article>
-        <article class="card reveal d3" data-id="seguimiento">
+        <article class="card reveal d3" data-id="seguimiento" data-duration="30">
           <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 22h8l3-7 5 14 4-10 2 3h10"/></svg>
           <h3>Seguimiento</h3>
           <p>Te acompañamos después de la consulta para ver cómo evoluciona.</p>
           <p class="price">$200 <small>MXN</small></p>
           <a class="btn btn-wa sm" href="https://wa.me/526622164455?text=Hola%2C%20Animal%20Home.%20Quiero%20informaci%C3%B3n%20sobre%3A%20Seguimiento." target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp sobre Seguimiento"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>Preguntar</a>
+          <a class="book-link" href="#citas" data-service="seguimiento" aria-label="Agendar cita de Seguimiento">Agendar cita</a>
         </article>
       </div>
       <p class="note reveal">¿Buscas algo en particular? Escríbenos por <a href="https://wa.me/526622164455?text=Hola%2C%20Animal%20Home.%20Busco%20un%20servicio%20en%20particular." target="_blank" rel="noopener">WhatsApp</a> o llama al <a href="tel:+526622164455" style="white-space:nowrap">662 216 4455</a> y te decimos si podemos atenderlo.</p>
@@ -556,8 +640,72 @@ footer .brand{margin-bottom:6px}
     </div>
   </section>
 
-  <!-- PROMOCIONES: se cargan desde /api/promos (Netlify Function). Para administrarlas, entra en "Administrar promociones" en el pie de página. -->
-  <section id="promociones" aria-labelledby="promo-title">
+  <!-- CITAS: el público elige servicio, día y hora; el administrador ve la agenda (assets/store.js) -->
+  <section id="citas" aria-labelledby="citas-title">
+    <div class="container">
+      <div class="head center">
+        <span class="eyebrow reveal">Citas</span>
+        <h2 id="citas-title" class="reveal d1">Agenda tu cita</h2>
+        <p class="reveal d2" id="citas-lead">Elige el servicio, el día y la hora. Te abrimos WhatsApp con tu solicitud y te confirmamos el horario.</p>
+      </div>
+
+      <div class="agenda panel" id="agenda" hidden aria-labelledby="ag-title">
+        <div class="ag-head">
+          <h3 id="ag-title">Agenda de citas</h3>
+          <div class="ag-tools">
+            <button class="icon-btn" type="button" id="ag-prev" aria-label="Día anterior">‹</button>
+            <input type="date" id="ag-date" aria-label="Día de la agenda">
+            <button class="icon-btn" type="button" id="ag-next" aria-label="Día siguiente">›</button>
+            <button class="btn btn-secondary xs" type="button" id="ag-today">Hoy</button>
+          </div>
+          <div class="ag-tools">
+            <button class="btn btn-primary xs" type="button" id="ag-new">+ Nueva cita</button>
+            <button class="btn btn-secondary xs" type="button" id="ag-block">Bloquear horario</button>
+          </div>
+        </div>
+        <p class="ag-sum" id="ag-sum" aria-live="polite"></p>
+        <ol class="ag-list" id="ag-list"></ol>
+        <div class="ag-pending">
+          <h4>Pendientes de confirmar</h4>
+          <ul id="ag-pending"></ul>
+        </div>
+      </div>
+
+      <form class="book panel reveal" id="book" novalidate>
+        <fieldset>
+          <legend><span class="n">1</span>Servicio y horario</legend>
+          <label for="b-service">Servicio</label>
+          <select id="b-service" required></select>
+          <label for="b-date">Día</label>
+          <input id="b-date" type="date" required>
+          <p class="lbl" id="b-slots-label">Hora</p>
+          <div class="slots" id="b-slots" role="radiogroup" aria-labelledby="b-slots-label"></div>
+          <p class="muted hint" id="b-slots-note" aria-live="polite"></p>
+        </fieldset>
+        <fieldset>
+          <legend><span class="n">2</span>Tus datos</legend>
+          <div class="row2">
+            <div><label for="b-owner">Tu nombre</label><input id="b-owner" maxlength="80" autocomplete="name" required></div>
+            <div><label for="b-phone">Teléfono</label><input id="b-phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="662 000 0000" required></div>
+          </div>
+          <div class="row2">
+            <div><label for="b-pet">Nombre de tu mascota</label><input id="b-pet" maxlength="60"></div>
+            <div><label for="b-species">Especie</label><select id="b-species"><option>Perro</option><option>Gato</option><option>Otro</option></select></div>
+          </div>
+          <label for="b-notes">¿Algo que debamos saber? <span class="muted">(opcional)</span></label>
+          <textarea id="b-notes" rows="2" maxlength="400" placeholder="Síntomas, raza y tamaño para estética, vacunas pendientes…"></textarea>
+          <div class="hp" aria-hidden="true"><label for="b-website">No llenar</label><input id="b-website" tabindex="-1" autocomplete="off"></div>
+          <p class="sum" id="b-sum" aria-live="polite"></p>
+          <button class="btn btn-wa" type="submit" id="b-submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>Solicitar cita por WhatsApp</button>
+          <p class="err" id="b-err" role="alert"></p>
+          <div class="ok" id="b-ok" tabindex="-1" hidden></div>
+        </fieldset>
+      </form>
+    </div>
+  </section>
+
+  <!-- PROMOCIONES: se cargan con assets/store.js (data/promos.json en GitHub Pages o /api/promos en Netlify). Para administrarlas, entra en "Administrar el sitio" en el pie de página. -->
+  <section class="band" id="promociones" aria-labelledby="promo-title">
     <div class="container">
       <div class="head center">
         <span class="eyebrow reveal">Promociones</span>
@@ -567,7 +715,6 @@ footer .brand{margin-bottom:6px}
       <div class="admin-bar" id="admin-bar" hidden>
         <span>Modo administrador</span>
         <button class="btn btn-primary" type="button" id="add-promo">+ Agregar promoción</button>
-        <button class="btn btn-secondary" type="button" id="admin-exit">Salir</button>
       </div>
       <div class="promos" id="promo-list" aria-live="polite"></div>
       <div class="empty" id="promo-empty">
@@ -577,8 +724,8 @@ footer .brand{margin-bottom:6px}
     </div>
   </section>
 
-  <!-- TIENDA: accesorios administrables desde /api/products -->
-  <section class="band" id="tienda" aria-labelledby="shop-title">
+  <!-- TIENDA: accesorios administrables (data/products.json o /api/products) -->
+  <section id="tienda" aria-labelledby="shop-title">
     <div class="container">
       <div class="head center">
         <span class="eyebrow reveal">Tienda</span>
@@ -651,7 +798,7 @@ footer .brand{margin-bottom:6px}
   </section>
 
   <!-- HORARIO + UBICACIÓN -->
-  <section class="visit" id="visitanos" aria-labelledby="visit-title">
+  <section class="band visit" id="visitanos" aria-labelledby="visit-title">
     <div class="container">
       <div class="head">
         <span class="eyebrow reveal">Visítanos</span>
@@ -712,16 +859,27 @@ footer .brand{margin-bottom:6px}
       <h2>Redes</h2>
       <ul><li><a href="https://www.facebook.com/animalhome.vet" target="_blank" rel="noopener">Facebook</a></li></ul>
     </div>
-    <p class="copy">© <span id="year">2026</span> Animal Home · Camelia 534, Luis Encinas, 83180 Hermosillo, Son. · <a href="#admin" id="admin-link">Administrar promociones</a></p>
+    <p class="copy">© <span id="year">2026</span> Animal Home · Camelia 534, Luis Encinas, 83180 Hermosillo, Son. · <a href="#admin" id="admin-link">Administrar el sitio</a></p>
   </div>
 </footer>
 
 <dialog id="dlg-login" aria-labelledby="dlg-login-title">
   <form id="form-login" method="dialog">
-    <h2 id="dlg-login-title">Administrar promociones</h2>
-    <p class="muted">Escribe la contraseña de administrador.</p>
-    <label for="pw">Contraseña</label>
-    <input id="pw" name="pw" type="password" autocomplete="current-password" required>
+    <h2 id="dlg-login-title">Administrar el sitio</h2>
+    <div data-backend="netlify">
+      <p class="muted">Escribe la contraseña de administrador.</p>
+      <label for="pw">Contraseña</label>
+      <input id="pw" name="pw" type="password" autocomplete="current-password" data-req>
+    </div>
+    <div data-backend="github">
+      <p class="muted">Los cambios se guardan en el repositorio de GitHub del sitio. Usa un token con permiso de escritura en ese repositorio.</p>
+      <label for="gh-token">Token de GitHub</label>
+      <input id="gh-token" type="password" autocomplete="off" spellcheck="false" data-req>
+      <label for="ag-key">Clave de la agenda</label>
+      <input id="ag-key" type="password" autocomplete="current-password" minlength="8" data-req>
+      <p class="muted hint">Con esta clave se cifran los datos de las citas. La primera vez, la clave que escribas queda como clave de la agenda: guárdala, sin ella no se pueden leer las citas.</p>
+      <label class="check"><input type="checkbox" id="gh-remember"> Recordar el token en este dispositivo</label>
+    </div>
     <p class="err" id="login-err" role="alert"></p>
     <div class="cta left">
       <button class="btn btn-primary" type="submit">Entrar</button>
@@ -739,6 +897,8 @@ footer .brand{margin-bottom:6px}
     <textarea id="s-desc" name="description" maxlength="280" rows="3"></textarea>
     <label for="s-price">Precio <span class="muted">(MXN)</span></label>
     <input id="s-price" name="price" type="number" inputmode="decimal" min="0" max="1000000" step="1" required>
+    <div id="s-dur-wrap"><label for="s-dur">Duración de la cita <span class="muted">(minutos)</span></label>
+    <input id="s-dur" type="number" inputmode="numeric" min="15" max="480" step="15"></div>
     <div class="photo-field" data-prefix="s"></div>
     <p class="err" id="service-err" role="alert"></p>
     <div class="cta left">
@@ -771,6 +931,44 @@ footer .brand{margin-bottom:6px}
   </form>
 </dialog>
 
+<dialog id="dlg-cita" aria-labelledby="dlg-cita-title">
+  <form id="form-cita" method="dialog">
+    <h2 id="dlg-cita-title">Nueva cita</h2>
+    <div class="seg" role="radiogroup" aria-label="Tipo">
+      <label><input type="radio" name="c-type" value="cita" checked> Cita</label>
+      <label><input type="radio" name="c-type" value="bloqueo"> Bloquear horario</label>
+    </div>
+    <div data-only="cita"><label for="c-service">Servicio</label><select id="c-service"></select></div>
+    <div class="row2">
+      <div><label for="c-date">Día</label><input id="c-date" type="date" required></div>
+      <div><label for="c-time">Hora</label><select id="c-time" required></select></div>
+    </div>
+    <div class="row2">
+      <div><label for="c-dur">Duración <span class="muted">(min)</span></label><input id="c-dur" type="number" min="15" max="600" step="15" required></div>
+      <div data-only="cita"><label for="c-status">Estado</label><select id="c-status"><option value="pendiente">Pendiente</option><option value="confirmada">Confirmada</option><option value="completada">Completada</option><option value="cancelada">Cancelada</option><option value="no-asistio">No asistió</option></select></div>
+    </div>
+    <div data-only="cita">
+      <div class="row2">
+        <div><label for="c-owner">Nombre de quien agenda</label><input id="c-owner" maxlength="80"></div>
+        <div><label for="c-phone">Teléfono</label><input id="c-phone" type="tel" maxlength="20"></div>
+      </div>
+      <div class="row2">
+        <div><label for="c-pet">Mascota</label><input id="c-pet" maxlength="60"></div>
+        <div><label for="c-species">Especie</label><select id="c-species"><option>Perro</option><option>Gato</option><option>Otro</option></select></div>
+      </div>
+    </div>
+    <label for="c-notes" id="c-notes-label">Notas</label>
+    <textarea id="c-notes" rows="2" maxlength="400"></textarea>
+    <p class="err" id="cita-err" role="alert"></p>
+    <div class="cta left">
+      <button class="btn btn-primary" type="submit" id="cita-save">Guardar en la agenda</button>
+      <button class="btn btn-secondary" type="button" data-close>Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<script defer src="assets/config.js"></script>
+<script defer src="assets/store.js"></script>
 <script defer src="assets/site.js"></script>
 </body>
 </html>
