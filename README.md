@@ -14,6 +14,11 @@ más un sistema de citas.
   Para ver una en particular: `?temporada=navidad|invierno|sanvalentin|primavera|verano|otono|halloween`.
 - Servicios, promociones y tienda de accesorios **administrables**, con fotos.
 - Promociones con fecha de inicio y fin; las vencidas dejan de mostrarse y se borran.
+- **Mitos y realidades**: pestaña lateral con un birrete (lado derecho de la pantalla) que abre un panel
+  con cada mito, la realidad que lo desmiente y un video de referencia de YouTube. El administrador los
+  agrega pegando el enlace del video (youtube.com, youtu.be o Shorts); la miniatura sale sola y el
+  reproductor (youtube-nocookie) solo se carga al tocar play. La pestaña se oculta mientras no haya mitos.
+  Enlace directo al panel: `#mitos`.
 - **Citas**: el cliente elige servicio, día y hora (solo se muestran horarios libres, según el
   horario de atención y la duración de cada servicio).
 - **Agenda del administrador**: vista por día, estados (pendiente, confirmada, completada,
@@ -26,7 +31,7 @@ más un sistema de citas.
 
 | | GitHub Pages (`backend: "github"`, actual) | Netlify (`backend: "netlify"`) |
 |---|---|---|
-| Servicios, accesorios, promociones | `data/*.json` en este repositorio | Netlify Blobs (`/api/...`) |
+| Servicios, accesorios, promociones, mitos | `data/*.json` en este repositorio | Netlify Blobs (`/api/...`) |
 | Fotos subidas | `assets/uploads/` | Netlify Blobs (`/api/img`) |
 | Citas | `data/citas.enc.json`, **cifrado** (AES-256-GCM) con la clave de la agenda | Netlify Blobs (`/api/citas`) |
 | Horarios ocupados (sin datos personales) | `data/agenda.json` | `/api/citas` |

@@ -32,6 +32,20 @@ export function cleanPrice(v) {
 
 export const text = (v, max) => String(v ?? "").trim().slice(0, max);
 
+// Id de 11 caracteres de un enlace de YouTube (watch, youtu.be, shorts, embed, live) o "" si no es válido.
+const YTID = /^[\w-]{11}$/;
+export function ytId(v) {
+  v = String(v ?? "").trim();
+  if (YTID.test(v)) return v;
+  let id = "";
+  try {
+    const u = new URL(/^https?:\/\//i.test(v) ? v : "https://" + v), h = u.hostname.replace(/^(www|m|music)\./, "");
+    if (h === "youtu.be") id = u.pathname.split("/")[1] || "";
+    else if (h === "youtube.com" || h === "youtube-nocookie.com") id = u.searchParams.get("v") || (u.pathname.match(/^\/(shorts|embed|live|v)\/([\w-]{11})/) || [])[2] || "";
+  } catch { id = ""; }
+  return YTID.test(id) ? id : "";
+}
+
 export async function deleteImage(url) {
   if (!cleanImage(url) || !url.startsWith("/api/img/")) return;
   try { await getStore("images").delete(url.split("/").pop()); } catch {}

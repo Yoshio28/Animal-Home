@@ -223,7 +223,71 @@
     var admin = isAdmin();
     strip.hidden = !admin;
     document.body.classList.toggle('is-admin', admin);
-    return Promise.all([loadPromos(), loadOccupied(), loadAgenda()].concat(catalogs.map(function(c){ return c.load(); })));
+    return Promise.all([loadPromos(), loadOccupied(), loadAgenda(), loadMyths()].concat(catalogs.map(function(c){ return c.load(); })));
+  }
+
+  /* ===== Mitos y realidades: pestaña lateral con birrete, panel y video de YouTube ===== */
+  var myths = [];
+  var mTab = document.getElementById('myth-tab'), mCount = document.getElementById('myth-count');
+  var dMyths = document.getElementById('dlg-myths'), mList = document.getElementById('myth-list'), mEmpty = document.getElementById('myth-empty');
+  var XICO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  var OKICO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  var YTICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg>';
+  function ytThumb(id){ return 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; }
+  function ytWatch(m){ return m.vertical ? 'https://www.youtube.com/shorts/' + m.youtube : 'https://www.youtube.com/watch?v=' + m.youtube; }
+  function mythCard(m, admin){
+    var li = el('li', 'myth');
+    var tag = el('span', 'm-tag'); tag.innerHTML = XICO; tag.appendChild(document.createTextNode('Mito')); li.appendChild(tag);
+    li.appendChild(el('h3', null, m.title));
+    var tr = el('div', 'truth'), st = el('strong'); st.innerHTML = OKICO; st.appendChild(document.createTextNode('Realidad'));
+    tr.appendChild(st); tr.appendChild(document.createTextNode(m.description)); li.appendChild(tr);
+    // Fachada ligera: solo la miniatura; el reproductor (sin cookies) se carga al tocar.
+    var box = el('div', 'yt' + (m.vertical ? ' v' : '')), play = btn('', null, function(){
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + m.youtube + '?autoplay=1&rel=0&playsinline=1';
+      f.title = 'Video: ' + m.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      box.textContent = ''; box.appendChild(f);
+    }, 'Ver video: ' + m.title);
+    var th = el('img'); th.src = ytThumb(m.youtube); th.alt = ''; th.loading = 'lazy'; th.decoding = 'async'; th.width = 480; th.height = 360;
+    var pl = el('span', 'play'); pl.innerHTML = PLAY;
+    play.appendChild(th); play.appendChild(pl); box.appendChild(play); li.appendChild(box);
+    var src = el('a', 'src'); src.href = ytWatch(m); src.target = '_blank'; src.rel = 'noopener'; src.innerHTML = YTICO; src.appendChild(document.createTextNode('Ver en YouTube'));
+    li.appendChild(src);
+    if(admin){
+      var act = el('div', 'actions');
+      act.appendChild(btn('Editar', 'edit', function(){ openMyth(m); }, 'Editar mito ' + m.title));
+      act.appendChild(btn('Eliminar', 'del', function(){ removeMyth(m); }, 'Eliminar mito ' + m.title));
+      li.appendChild(act);
+    }
+    return li;
+  }
+  function renderMyths(){
+    var admin = isAdmin();
+    mList.textContent = '';
+    myths.slice().reverse().forEach(function(m){ mList.appendChild(mythCard(m, admin)); }); // los más recientes primero
+    mEmpty.hidden = myths.length > 0;
+    mEmpty.textContent = admin ? 'Aún no hay mitos publicados. Agrega el primero con el botón de arriba.' : 'Pronto publicaremos mitos y realidades sobre el cuidado de tu mascota.';
+    document.getElementById('myth-admin').hidden = !admin;
+    mCount.textContent = myths.length;
+    mCount.hidden = !myths.length;
+    // El público solo ve la pestaña si hay al menos un mito; el administrador siempre.
+    mTab.hidden = !(myths.length || admin);
+    mTab.setAttribute('aria-label', 'Mitos y realidades' + (myths.length ? ' (' + myths.length + ')' : ''));
+  }
+  function loadMyths(){
+    return Store.list('myths')
+      .then(function(items){ myths = Array.isArray(items) ? items : []; renderMyths(); })
+      .catch(function(){ myths = []; renderMyths(); });
+  }
+  function openMyths(){ if(!dMyths.open){ renderMyths(); dMyths.showModal(); } }
+  mTab.addEventListener('click', openMyths);
+  // Al cerrar el panel se quitan los reproductores para detener el audio.
+  dMyths.addEventListener('close', function(){ renderMyths(); });
+  dMyths.addEventListener('click', function(e){ if(e.target === dMyths) dMyths.close(); });
+  function removeMyth(m){
+    if(!window.confirm('¿Eliminar el mito "' + m.title + '"?')) return;
+    Store.remove('myths', m.id).then(loadMyths, function(e){ alert(e.message); });
   }
 
   /* ===== Citas ===== */
@@ -463,7 +527,8 @@
 
   /* --- Diálogos --- */
   var dLogin = document.getElementById('dlg-login'), dPromo = document.getElementById('dlg-promo'), dItem = document.getElementById('dlg-service'), dCita = document.getElementById('dlg-cita');
-  [dLogin, dPromo, dItem, dCita].forEach(function(d){
+  var dMyth = document.getElementById('dlg-myth');
+  [dLogin, dPromo, dItem, dCita, dMyth, dMyths].forEach(function(d){
     d.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', function(){ d.close(); }); });
   });
   var promoPhoto = photoField('p'), itemPhoto = photoField('s');
@@ -489,6 +554,7 @@
   }
   function readHash(){
     if(location.hash === '#admin') return openLogin();
+    if(location.hash === '#mitos'){ history.replaceState(null, '', location.pathname); return openMyths(); }
     if(location.hash.indexOf('#cita=') === 0){
       try {
         var j = JSON.parse(unb64url(location.hash.slice(6)));
@@ -578,6 +644,40 @@
       data.image = url;
       return editing.item ? Store.update(cat.o.kind, editing.item.id, data) : Store.create(cat.o.kind, data);
     }).then(function(){ b.disabled = false; dItem.close(); cat.load(); }, function(e2){ b.disabled = false; err.textContent = e2.message; });
+  });
+
+  /* --- Diálogo de mito (administrador) --- */
+  var editingMyth = null, mYt = document.getElementById('m-yt'), mVert = document.getElementById('m-vertical'), mPrev = document.getElementById('m-preview');
+  function previewYt(){
+    var id = Store.ytId(mYt.value);
+    mPrev.hidden = !id;
+    if(id) mPrev.querySelector('img').src = ytThumb(id);
+    if(/\/shorts\//.test(mYt.value)) mVert.checked = true;
+  }
+  mYt.addEventListener('input', previewYt);
+  function openMyth(m){
+    editingMyth = m || null;
+    document.getElementById('myth-err').textContent = '';
+    document.getElementById('dlg-myth-title').textContent = m ? 'Editar mito' : 'Nuevo mito';
+    document.getElementById('myth-save').textContent = m ? 'Guardar cambios' : 'Agregar mito';
+    document.getElementById('m-title').value = m ? m.title : '';
+    document.getElementById('m-desc').value = m ? m.description : '';
+    mYt.value = m ? ytWatch(m) : '';
+    mVert.checked = !!(m && m.vertical);
+    previewYt();
+    dMyth.showModal();
+  }
+  document.getElementById('add-myth').addEventListener('click', function(){ openMyth(null); });
+  document.getElementById('form-myth').addEventListener('submit', function(e){
+    e.preventDefault();
+    var err = document.getElementById('myth-err'), b = document.getElementById('myth-save');
+    var data = { title: val('m-title'), description: val('m-desc'), youtube: Store.ytId(mYt.value), vertical: mVert.checked };
+    if(!data.title){ err.textContent = 'Escribe el mito.'; return; }
+    if(!data.description){ err.textContent = 'Escribe la realidad que lo desmiente.'; return; }
+    if(!data.youtube){ err.textContent = 'Pega un enlace válido de YouTube (youtube.com, youtu.be o Shorts).'; return; }
+    b.disabled = true; err.textContent = 'Guardando…';
+    (editingMyth ? Store.update('myths', editingMyth.id, data) : Store.create('myths', data))
+      .then(function(){ b.disabled = false; dMyth.close(); return loadMyths(); }, function(e2){ b.disabled = false; err.textContent = e2.message; });
   });
 
   /* --- Diálogo de cita (administrador) --- */

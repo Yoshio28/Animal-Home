@@ -2,7 +2,7 @@
  * window.AHStore expone:
  *   isAdmin(), backend, login(cred), logout(), list(kind), create(kind, data), update(kind, id, data),
  *   remove(kind, id), uploadImage(blob), imgSrc(url) y citas.{occupied, request, list, save, remove}.
- *   kind: "promos" | "services" | "products".
+ *   kind: "promos" | "services" | "products" | "myths".
  */
 (function () {
   "use strict";
@@ -43,6 +43,19 @@
   function int(v, min, max, def) { var n = Math.round(Number(v)); return isFinite(n) && n >= min && n <= max ? n : def; }
   function image(v) { return typeof v === "string" && IMG.test(v) ? v : ""; }
   function validDate(d) { return DATE.test(d) && !isNaN(Date.parse(d + "T00:00:00Z")); }
+  // Id de 11 caracteres de un enlace de YouTube (watch, youtu.be, shorts, embed, live) o "" si no es válido.
+  var YTID = /^[\w-]{11}$/;
+  function ytId(v) {
+    v = String(v == null ? "" : v).trim();
+    if (YTID.test(v)) return v;
+    var id = "";
+    try {
+      var u = new URL(/^https?:\/\//i.test(v) ? v : "https://" + v), h = u.hostname.replace(/^(www|m|music)\./, "");
+      if (h === "youtu.be") id = u.pathname.split("/")[1] || "";
+      else if (h === "youtube.com" || h === "youtube-nocookie.com") id = u.searchParams.get("v") || (u.pathname.match(/^\/(shorts|embed|live|v)\/([\w-]{11})/) || [])[2] || "";
+    } catch (e) { id = ""; }
+    return YTID.test(id) ? id : "";
+  }
 
   var KINDS = {
     promos: { file: "data/promos.json", api: "/api/promos", noun: "promoción", max: 100,
@@ -67,6 +80,15 @@
         var s = { title: text(b.title, 80), description: text(b.description, 280), price: price(b.price), image: image(b.image) };
         if (!s.title) throw fail("Escribe el nombre del accesorio.");
         if (s.price === null) throw fail("Escribe un precio válido.");
+        return s;
+      } },
+    // Mitos: title = el mito, description = la realidad, youtube = id del video de referencia.
+    myths: { file: "data/myths.json", api: "/api/myths", noun: "mito", max: 40,
+      read: function (b) {
+        var s = { title: text(b.title, 140), description: text(b.description, 500), youtube: ytId(b.youtube), vertical: b.vertical === true || /\/shorts\//.test(String(b.youtube || "")) };
+        if (!s.title) throw fail("Escribe el mito.");
+        if (!s.description) throw fail("Escribe la realidad que lo desmiente.");
+        if (!s.youtube) throw fail("Pega un enlace válido de YouTube.");
         return s;
       } }
   };
@@ -419,6 +441,7 @@
   store.readCita = readCita;
   store.isActive = isActive;
   store.STATUS = STATUS;
+  store.ytId = ytId;
   store.toMin = toMin;
   store.toTime = toTime;
   window.AHStore = store;

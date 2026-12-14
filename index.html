@@ -528,6 +528,70 @@ footer .brand img{background:#fff;border-radius:14px;padding:8px 12px;box-sizing
   footer .container>div:first-child{grid-column:1/-1}
   .d-about{opacity:.6}
 }
+/* Mitos: pestaña lateral con birrete y panel deslizable */
+.myth-tab{position:fixed;right:0;top:58%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px 12px 10px;background:var(--color-white);color:var(--color-forest);border:1px solid var(--color-border);border-right:0;border-radius:20px 0 0 20px;box-shadow:var(--shadow);font:inherit;font-size:13px;font-weight:800;letter-spacing:.02em;cursor:pointer;transition:padding .2s ease,background .2s ease}
+.myth-tab[hidden]{display:none}
+.myth-tab:hover,.myth-tab:focus-visible{padding-right:14px;background:var(--color-accent-soft)}
+.myth-tab:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+.myth-tab svg{width:50px;height:auto;overflow:visible}
+.myth-tab .n{position:absolute;top:-8px;left:-8px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--color-sun);color:var(--color-ink);font-size:12px;line-height:22px;text-align:center;box-shadow:0 0 0 2px var(--color-white)}
+.cap .board{fill:var(--color-forest)}
+.cap .board-top{fill:#3f8a34}
+.cap .body{fill:#23422a}
+.cap .button{fill:var(--color-sun)}
+.cap .tassel{transform-box:view-box;transform-origin:32px 17px;animation:tassel 4.5s ease-in-out infinite}
+.cap .tassel path{fill:none;stroke:var(--color-sun);stroke-width:2.4;stroke-linecap:round}
+.cap .tassel rect{fill:var(--color-sun)}
+@keyframes tassel{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(9deg)}86%{transform:rotate(-6deg)}93%{transform:rotate(3deg)}}
+.myth-tab:hover .tassel{animation-duration:1.2s}
+dialog.drawer{margin:0 0 0 auto;padding:0;width:min(460px,100vw);height:100vh;height:100dvh;max-height:none;border:0;border-left:1px solid var(--color-border);border-radius:var(--radius) 0 0 var(--radius);background:var(--color-bg)}
+dialog.drawer[open]{animation:drawer-in .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes drawer-in{from{transform:translateX(100%)}to{transform:none}}
+.drawer-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:20px 20px 16px 24px;background:var(--color-surface);border-bottom:1px solid var(--color-fog)}
+.drawer-head svg{width:56px;height:auto;flex:none;overflow:visible}
+.drawer-head .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent-ink)}
+.drawer-head h2{font-size:var(--step-2);margin:0;line-height:1.15}
+.drawer-head .x{margin-left:auto;width:44px;height:44px;flex:none;border-radius:999px;border:1px solid var(--color-border);background:var(--color-white);color:var(--color-ink);font-size:24px;line-height:1;cursor:pointer}
+.drawer-body{padding:20px 24px 32px}
+.drawer-body > .muted{font-size:15px;line-height:1.5}
+.drawer .admin-bar{margin:16px 0 0;width:auto}
+.myths{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:18px;counter-reset:myth}
+.myth{position:relative;background:var(--color-white);border:1px solid var(--color-fog);border-radius:18px;padding:18px 18px 14px;counter-increment:myth}
+.myth .m-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#a23b2a;background:#fbe9e4;border-radius:999px;padding:3px 10px 3px 8px}
+.myth .m-tag svg{width:14px;height:14px}
+.myth h3{font-size:var(--step-1);line-height:1.3;margin:10px 0 0}
+.myth h3::before{content:"«"}
+.myth h3::after{content:"»"}
+.myth .truth{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--color-accent-soft);font-size:15px;line-height:1.5;white-space:pre-line}
+.myth .truth strong{display:flex;align-items:center;gap:6px;color:var(--color-accent-ink);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.myth .truth strong svg{width:14px;height:14px}
+.yt{position:relative;margin-top:12px;border-radius:12px;overflow:hidden;background:#111;aspect-ratio:16/9}
+.yt.v{aspect-ratio:9/16;max-width:220px;margin-left:auto;margin-right:auto}
+.yt button{all:unset;display:block;position:absolute;inset:0;cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.yt button:hover img{transform:scale(1.03)}
+.yt button:focus-visible{outline:3px solid var(--color-accent);outline-offset:-3px}
+.yt .play{position:absolute;left:50%;top:50%;width:64px;height:44px;margin:-22px 0 0 -32px;border-radius:12px;background:rgba(20,20,20,.78);display:grid;place-items:center;transition:background .2s ease}
+.yt button:hover .play{background:#e62117}
+.yt .play svg{width:22px;height:22px;fill:#fff}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.myth .src{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--color-ink-muted);min-height:32px}
+.myth .src svg{width:16px;height:16px;color:#e62117}
+.myth .actions{display:flex;gap:var(--space-4)}
+.myth-empty{margin-top:20px;padding:20px;text-align:center;border:1px dashed var(--color-border);border-radius:14px;color:var(--color-ink-muted)}
+.myth-empty[hidden]{display:none}
+.drawer-foot{margin-top:24px;padding-top:20px;border-top:1px solid var(--color-fog)}
+.drawer-foot p{font-size:15px;margin-bottom:10px}
+.yt-preview{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:13px}
+.yt-preview img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#111}
+.yt-preview[hidden]{display:none}
+dialog .check{display:flex;align-items:center;gap:8px;font-weight:400}
+dialog .check input{width:20px;min-height:20px;height:20px}
+@media (max-width:640px){
+  .myth-tab{top:auto;bottom:96px;transform:none;padding:8px 6px 8px 8px;font-size:12px}
+  .myth-tab svg{width:40px}
+  dialog.drawer{border-radius:0}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -1413,6 +1477,54 @@ footer .brand img{background:#fff;border-radius:14px;padding:8px 12px;box-sizing
     <p class="err" id="cita-err" role="alert"></p>
     <div class="cta left">
       <button class="btn btn-primary" type="submit" id="cita-save">Guardar en la agenda</button>
+      <button class="btn btn-secondary" type="button" data-close>Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- MITOS: pestaña lateral con birrete (se muestra cuando hay mitos publicados) -->
+<button class="myth-tab" type="button" id="myth-tab" aria-haspopup="dialog" aria-controls="dlg-myths" hidden>
+  <span class="n" id="myth-count">0</span>
+  <svg class="cap" viewBox="0 0 64 50" aria-hidden="true"><path class="body" d="M16 22v11c0 5 7 8 16 8s16-3 16-8V22l-16 7z"/><path class="board" d="M32 4 61 16 32 28 3 16z"/><path class="board-top" d="M32 4 61 16 32 13 3 16z" opacity=".55"/><g class="tassel"><path d="M32 16 52 21v13"/><rect x="49.5" y="33" width="5" height="9" rx="2"/></g><circle class="button" cx="32" cy="16" r="2.6"/></svg>
+  <span>Mitos</span>
+</button>
+
+<dialog id="dlg-myths" class="drawer" aria-labelledby="myths-title">
+  <div class="drawer-head">
+    <svg class="cap" viewBox="0 0 64 50" aria-hidden="true"><path class="body" d="M16 22v11c0 5 7 8 16 8s16-3 16-8V22l-16 7z"/><path class="board" d="M32 4 61 16 32 28 3 16z"/><path class="board-top" d="M32 4 61 16 32 13 3 16z" opacity=".55"/><g class="tassel"><path d="M32 16 52 21v13"/><rect x="49.5" y="33" width="5" height="9" rx="2"/></g><circle class="button" cx="32" cy="16" r="2.6"/></svg>
+    <div><p class="eyebrow">Aprende con Animal Home</p><h2 id="myths-title">Mitos y realidades</h2></div>
+    <button class="x" type="button" data-close aria-label="Cerrar">×</button>
+  </div>
+  <div class="drawer-body">
+    <p class="muted">Creencias comunes sobre perros y gatos, explicadas con un video de referencia.</p>
+    <div class="admin-bar" id="myth-admin" hidden>
+      <span>Modo administrador</span>
+      <button class="btn btn-primary" type="button" id="add-myth">+ Agregar mito</button>
+    </div>
+    <ol class="myths" id="myth-list"></ol>
+    <p class="myth-empty" id="myth-empty" hidden>Aún no hay mitos publicados. Agrega el primero con el botón de arriba.</p>
+    <div class="drawer-foot">
+      <p>¿Tienes otra duda sobre tu mascota?</p>
+      <a class="btn btn-wa sm" id="myth-wa" href="https://wa.me/526622164455?text=Hola%2C%20Animal%20Home.%20Tengo%20una%20duda%20sobre%20mi%20mascota." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>Pregúntanos por WhatsApp</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-myth" aria-labelledby="dlg-myth-title">
+  <form id="form-myth" method="dialog">
+    <h2 id="dlg-myth-title">Nuevo mito</h2>
+    <label for="m-title">El mito</label>
+    <textarea id="m-title" rows="2" maxlength="140" required placeholder="Ej. Si la nariz de mi perro está seca, está enfermo"></textarea>
+    <label for="m-desc">La realidad</label>
+    <textarea id="m-desc" rows="4" maxlength="500" required placeholder="Explica en pocas palabras por qué es falso o qué hay de cierto."></textarea>
+    <label for="m-yt">Enlace de YouTube de referencia</label>
+    <input id="m-yt" type="url" inputmode="url" required spellcheck="false" autocomplete="off" placeholder="https://www.youtube.com/watch?v=…">
+    <div class="yt-preview" id="m-preview" hidden><img alt="" width="120" height="68"><span class="muted">Video encontrado</span></div>
+    <label class="check"><input type="checkbox" id="m-vertical"> Es un video vertical (Short)</label>
+    <p class="muted hint">Sirven enlaces de YouTube normales, de youtu.be o de Shorts. El video se muestra dentro del panel sin salir de la página.</p>
+    <p class="err" id="myth-err" role="alert"></p>
+    <div class="cta left">
+      <button class="btn btn-primary" type="submit" id="myth-save">Agregar mito</button>
       <button class="btn btn-secondary" type="button" data-close>Cancelar</button>
     </div>
   </form>

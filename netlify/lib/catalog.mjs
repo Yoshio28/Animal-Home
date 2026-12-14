@@ -7,14 +7,14 @@ import { getStore } from "@netlify/blobs";
 import { randomUUID } from "node:crypto";
 import { json, authorized, cleanImage, cleanPrice, text, deleteImage } from "./common.mjs";
 
-export function catalog({ store: storeName, defaults, noun, max = 30, extra = () => ({}) }) {
+export function catalog({ store: storeName, defaults, noun, max = 30, extra = () => ({}), read: customRead }) {
   const KEY = "list";
-  const read = (body) => {
+  const read = customRead || ((body) => {
     const s = { title: text(body.title, 80), description: text(body.description, 280), price: cleanPrice(body.price), image: cleanImage(body.image), ...extra(body) };
     if (!s.title) return { error: `Escribe el nombre del ${noun}.` };
     if (s.price === null) return { error: "Escribe un precio válido." };
     return { s };
-  };
+  });
 
   return async (req) => {
     const store = getStore(storeName);
