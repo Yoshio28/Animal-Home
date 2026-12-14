@@ -1,13 +1,16 @@
 # Animal Home · Clínica y estética veterinaria
 
 Sitio de una página para Animal Home (Camelia 534, Luis Encinas, Hermosillo, Son.).
-Mismas funciones que el sitio de Haros Veterinaria, con el estilo "cuaderno blanco"
-(fondo blanco, titulares en peso 400, un solo acento: Bear Red `#dd4c4f`),
+Mismas funciones que el sitio de Haros Veterinaria, con estilo negro y plateado
+(fondo negro, texto y acentos en plata, botón principal metálico),
 más un sistema de citas.
 
 ## Funciones
 - Navbar fijo con menú para celular y sección activa.
 - Hero con animación (SVG) de un perro y un gato felices en una casita, y calificación de Google (4,3 · 55 reseñas).
+  La escena cambia sola según la fecha en Hermosillo: invierno (dic–feb, nieve y gorros de Navidad),
+  primavera (mar–may), verano (jun–ago, playa), otoño (sep–nov) y Halloween (15 oct–2 nov).
+  Para ver una temporada en particular: `?temporada=invierno|primavera|verano|otono|halloween`.
 - Servicios, promociones y tienda de accesorios **administrables**, con fotos.
 - Promociones con fecha de inicio y fin; las vencidas dejan de mostrarse y se borran.
 - **Citas**: el cliente elige servicio, día y hora (solo se muestran horarios libres, según el

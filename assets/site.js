@@ -22,14 +22,17 @@
     navLinks.forEach(function(a){ var sec = document.querySelector(a.getAttribute('href')); if(sec) secIO.observe(sec); });
   }
 
-  /* Video: con reduced-motion solo el póster */
-  var v = document.getElementById('hero-video');
-  function syncVideo(){
-    if(!v) return;
-    if(reduce.matches){ v.removeAttribute('autoplay'); v.pause(); }
-    else { var p = v.play(); if(p && p.catch) p.catch(function(){}); }
-  }
-  syncVideo();
+  /* Animación de temporada: el <head> fija data-season; aquí solo se describe la escena */
+  var sceneTitle = document.getElementById('scene-title');
+  var SCENES = {
+    winter: 'Ilustración animada: un perro y un gato felices con gorro de Navidad dentro de una casita, mientras cae la nieve',
+    spring: 'Ilustración animada: un perro con corona de flores y un gato con moño dentro de una casita, con mariposas y pétalos',
+    summer: 'Ilustración animada: un perro con lentes de sol y collar de flores y un gato con sombrero de paja en una casita junto a la playa',
+    autumn: 'Ilustración animada: un perro con bufanda y un gato con boina dentro de una casita, mientras caen hojas de otoño',
+    halloween: 'Ilustración animada de Halloween: un perro con sombrero de bruja y un gato con cuernitos en una casita, con fantasmitas, murciélagos y calabazas'
+  };
+  var season = document.documentElement.getAttribute('data-season');
+  if(sceneTitle && SCENES[season]) sceneTitle.textContent = SCENES[season];
 
   /* Horario: día actual y estado, en hora de Hermosillo (UTC-7, sin horario de verano) */
   var H = (window.AH_CONFIG || {}).hours || {0:[],1:[],2:[],3:[],4:[],5:[],6:[]};
@@ -87,7 +90,7 @@
   window.addEventListener('scroll', req, {passive:true});
   window.addEventListener('touchmove', req, {passive:true});
   window.addEventListener('resize', req);
-  function onReduce(){ syncVideo(); if(reduce.matches) layers.forEach(function(l){ l.style.transform = ''; }); else req(); }
+  function onReduce(){ if(reduce.matches) layers.forEach(function(l){ l.style.transform = ''; }); else req(); }
   if(reduce.addEventListener) reduce.addEventListener('change', onReduce); else if(reduce.addListener) reduce.addListener(onReduce);
 
   /* ===== Datos administrables: promociones, servicios y accesorios (ver assets/store.js) ===== */
