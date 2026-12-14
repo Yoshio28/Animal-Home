@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Animal Home · Clínica y estética veterinaria en Hermosillo</title>
-<meta name="claude:search" content="Sitio web de una página para una clínica y estética veterinaria: video en loop de un perro y un gato en línea, servicios, estética (baño y corte), tienda de accesorios, promociones con fechas que el negocio administra, horario con el día actual y mapa. Botones de WhatsApp en cada sección. Estilo de cuaderno blanco con un solo acento azul. Landing page de negocio local.">
+<meta name="claude:search" content="Sitio web de una página para una clínica y estética veterinaria: animación de un perro y un gato felices en una casita, servicios, estética (baño y corte), tienda de accesorios, promociones con fechas que el negocio administra, horario con el día actual y mapa. Botones de WhatsApp en cada sección. Estilo de cuaderno blanco con un solo acento rojo. Landing page de negocio local.">
 <meta name="description" content="Animal Home, clínica y estética veterinaria en Camelia 534, col. Luis Encinas, Hermosillo, Sonora. Lunes a sábado 8–20 h, domingo 9–17 h. Tel. 662 216 4455.">
 <link rel="canonical" href="https://yoshio28.github.io/Animal-Home/">
 <meta name="theme-color" content="#ffffff">
@@ -28,7 +28,6 @@
 <meta name="twitter:image" content="https://yoshio28.github.io/Animal-Home/assets/og.png">
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/hero-poster.webp" as="image" type="image/webp" fetchpriority="high">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">
 {
@@ -63,15 +62,16 @@
   --color-bg:#ffffff;            /* Linen White */
   --color-surface:#f3f5f7;       /* Mist */
   --color-ink:#444444;           /* Graphite */
-  --color-ink-muted:#6e6e6e;     /* Ash Gray ajustado a AA para texto */
-  --color-accent:#0272ba;        /* Azul Animal Home: trazos, subrayados, marca (único acento) */
-  --color-accent-ink:#0268a9;    /* Azul Animal Home para texto y badge (AA) */
+  --color-ink-muted:#6e6e6e;     /* Ash Gray (#888) oscurecido a AA para texto */
+  --color-accent:#dd4c4f;        /* Bear Red: único acento (trazos, subrayados, insignias, palomitas) */
+  --color-accent-ink:#c03a3d;    /* Bear Red oscurecido para texto chico y badge (contraste AA) */
   --color-fog:#e6e7eb;
   --color-border:#d5d6d9;
   --color-icon:#888888;
   --color-black:#000000;
   --color-lime:#d3ffa4;
-  --color-wa:#0f7a3f;
+  --color-forest:#2b6451;        /* Tag Forest: estado "abierto" / "confirmada" */
+  --color-amber:#fcb827;         /* Warning Amber: detalles decorativos */
   --font-display:"Inter Tight","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --font-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --step--1:clamp(.8125rem,.79rem + .1vw,.875rem);
@@ -101,7 +101,6 @@ p{margin:0}
 .container{width:var(--container);margin-inline:auto}
 .skip{position:absolute;left:-999px;top:8px;background:#000;color:#fff;padding:10px 16px;border-radius:var(--radius-btn);z-index:10}
 .skip:focus{left:8px}
-.eyebrow{display:inline-block;font-size:var(--step--1);font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--color-ink-muted);margin-bottom:var(--space-4)}
 .u{background-image:linear-gradient(var(--color-accent),var(--color-accent));background-repeat:no-repeat;background-size:100% 2px;background-position:0 96%;padding-bottom:2px}
 .mark{background:linear-gradient(transparent 45%,var(--color-lime) 45%,var(--color-lime) 92%,transparent 92%);padding-inline:2px}
 
@@ -125,7 +124,7 @@ p{margin:0}
   .nav-call{border:0;padding:0;color:var(--color-accent-ink)}
   .nav-call svg,.menu-btn svg{width:20px;height:20px;flex:none}
   .nav-tools{display:flex;align-items:center;gap:var(--space-2)}
-  .nav ul{display:none;position:absolute;left:0;right:0;top:64px;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--color-fog);padding:var(--space-2) 4vw var(--space-4);box-shadow:0 12px 24px rgba(0,0,0,.06)}
+  .nav ul{display:none;position:absolute;left:0;right:0;top:64px;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--color-fog);padding:var(--space-2) 4vw var(--space-4)}
   .nav ul.open{display:flex}
   .nav ul a{width:100%;font-size:17px;min-height:48px;border-bottom:1px solid var(--color-fog)}
   .nav ul li:last-child a{border-bottom:0}
@@ -134,7 +133,7 @@ p{margin:0}
 @media (min-width:981px){.nav-tools{display:contents}}
 
 /* Botones */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;font:inherit;font-size:15px;font-weight:700;letter-spacing:var(--tracking);text-decoration:none;border-radius:var(--radius-pill);border:1px solid transparent;cursor:pointer;transition:transform calc(var(--dur)/2) var(--ease),background-color calc(var(--dur)/2) var(--ease),border-color calc(var(--dur)/2) var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;font:inherit;font-size:15px;font-weight:700;letter-spacing:var(--tracking);text-decoration:none;border-radius:var(--radius-btn);border:1px solid transparent;cursor:pointer;transition:transform calc(var(--dur)/2) var(--ease),background-color calc(var(--dur)/2) var(--ease),border-color calc(var(--dur)/2) var(--ease)}
 .btn svg{width:18px;height:18px;flex:none}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:translateY(0) scale(.98)}
@@ -144,15 +143,48 @@ p{margin:0}
 .btn-secondary:hover{border-color:var(--color-ink)}
 
 /* Hero */
-.hero{position:relative;padding-top:clamp(40px,7vw,80px);padding-bottom:var(--space-7);text-align:center;overflow:hidden}
-.hero .eyebrow{margin-bottom:var(--space-5)}
+.hero{position:relative;padding-top:clamp(48px,7vw,80px);padding-bottom:var(--space-7);text-align:center;overflow:hidden}
 .hero h1{font-size:var(--step-4);max-width:15ch;margin-inline:auto}
 .rating{display:inline-flex;align-items:center;gap:8px;margin-top:var(--space-5);font-size:14px;color:var(--color-ink-muted)}
 .rating strong{color:var(--color-ink)}
 .rating svg{width:16px;height:16px}
 .cta{display:flex;flex-wrap:wrap;gap:var(--space-3);justify-content:center;margin-top:var(--space-32)}
-.frame{position:relative;margin:var(--space-6) auto 0;width:min(960px,100%);aspect-ratio:16/9;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;background:#fff url(assets/hero-poster.webp) center/cover no-repeat;border:1px solid var(--color-fog)}
-.frame video{width:100%;height:100%;object-fit:cover}
+.frame{position:relative;margin:var(--space-6) auto 0;width:min(960px,100%);aspect-ratio:16/9;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;background:#fff;border:1px solid var(--color-fog)}
+.frame .scene{width:100%;height:100%}
+/* Animación de la casita: solo transform y opacity; se detiene con prefers-reduced-motion */
+.scene .wag,.scene .sway,.scene .dog-head,.scene .cat-head,.scene .ear,.scene .ear2,.scene .rays,.scene .cloud,.scene .smoke circle,.scene .heart,.scene .beat,.scene .tw,.scene .ball,.scene .tongue{transform-box:fill-box}
+.scene .wag{transform-origin:100% 100%;animation:wag .45s ease-in-out infinite alternate}
+.scene .sway{transform-origin:0 100%;animation:sway 2.6s ease-in-out infinite alternate}
+.scene .dog-head{transform-origin:50% 100%;animation:tilt 3.2s ease-in-out infinite alternate}
+.scene .cat-head{transform-origin:50% 100%;animation:nuzzle 3.2s ease-in-out infinite alternate}
+.scene .ear{transform-origin:20% 0;animation:flap 2.4s ease-in-out infinite}
+.scene .ear2{transform-origin:50% 100%;animation:twitch 4s ease-in-out infinite}
+.scene .tongue{transform-origin:50% 0;animation:pant .5s ease-in-out infinite alternate}
+.scene .rays{transform-box:view-box;transform-origin:214px 168px;animation:spin 40s linear infinite}
+.scene .cloud{animation:drift 9s ease-in-out infinite alternate}
+.scene .cloud.c2{animation-duration:12s;animation-direction:alternate-reverse}
+.scene .smoke circle{transform-origin:50% 50%;opacity:0;animation:smoke 4.5s ease-out infinite}
+.scene .smoke .s2{animation-delay:1.5s}.scene .smoke .s3{animation-delay:3s}
+.scene .heart{transform-origin:50% 50%;opacity:0;animation:float 4.2s ease-out infinite}
+.scene .h2{animation-delay:1.4s;--hx:-46px}.scene .h3{animation-delay:2.8s;--hx:40px}
+.scene .beat{transform-origin:50% 50%;animation:beat 1.6s ease-in-out infinite}
+.scene .tw{transform-origin:50% 50%;animation:twinkle 3s ease-in-out infinite}
+.scene .tw.t2{animation-delay:1s}.scene .tw.t3{animation-delay:2s}
+.scene .ball{transform-origin:50% 100%;animation:hop 2.8s ease-in-out infinite}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+@keyframes tilt{0%,30%{transform:rotate(0)}70%,100%{transform:rotate(6deg)}}
+@keyframes nuzzle{0%,30%{transform:rotate(0)}70%,100%{transform:rotate(-7deg)}}
+@keyframes flap{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-12deg)}86%{transform:rotate(4deg)}}
+@keyframes twitch{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-14deg)}92%{transform:rotate(0)}95%{transform:rotate(-10deg)}}
+@keyframes pant{from{transform:scaleY(1)}to{transform:scaleY(1.25)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:translateX(-18px)}to{transform:translateX(22px)}}
+@keyframes smoke{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(26px,-110px) scale(2.2)}}
+@keyframes float{0%{opacity:0;transform:translate(0,10px) scale(.8)}15%{opacity:1}100%{opacity:0;transform:translate(var(--hx,6px),-200px) scale(1.7) rotate(10deg)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.18)}30%{transform:scale(1.04)}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes hop{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(-18px)}88%{transform:translateY(0) scaleY(.92)}}
 .deco{position:absolute;pointer-events:none;color:var(--color-fog)}
 .deco svg{overflow:visible}
 .deco path,.deco circle{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -160,7 +192,7 @@ p{margin:0}
 .hero>.container{position:relative;z-index:1}
 
 /* Secciones */
-section{padding-block:var(--space-8)}
+section{padding-block:var(--space-7)}
 .band{background:var(--color-surface)}
 .head{max-width:640px;margin-bottom:var(--space-6)}
 .head.center{text-align:center;margin-inline:auto}
@@ -175,7 +207,7 @@ section{padding-block:var(--space-8)}
 .about .lead{font-size:var(--step-1);line-height:1.45}
 .about .side{grid-column:9/span 4;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
 .laurel{position:relative;width:220px;height:200px;display:grid;place-items:center;text-align:center}
-.laurel>svg{position:absolute;inset:0;width:100%;height:100%;color:#cfd1d6}
+.laurel>svg{position:absolute;inset:0;width:100%;height:100%;color:var(--color-border)}
 .laurel>svg path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .laurel .num{font-family:var(--font-display);font-size:44px;line-height:1;color:var(--color-ink)}
 .laurel .lbl{font-size:14px;font-weight:700;line-height:1.3;margin-top:6px}
@@ -206,8 +238,8 @@ section{padding-block:var(--space-8)}
 .promo h3{font-family:var(--font-display);font-weight:400;font-size:var(--step-2);line-height:1.15;letter-spacing:0}
 .promo p{margin-top:var(--space-3);color:var(--color-ink-muted);font-size:15px;line-height:1.6;flex:1}
 .promo .btn{margin-top:var(--space-5);align-self:flex-start}
-.btn-wa{background:var(--color-wa);color:#fff}
-.btn-wa:hover{background:#0b6332}
+.btn-wa{background:var(--color-bg);color:var(--color-ink);border-color:var(--color-border)}
+.btn-wa:hover{border-color:var(--color-ink)}
 .promo-art{position:absolute;right:20px;top:20px;width:56px;height:56px;color:var(--color-accent)}
 .promo-art path,.promo-art circle,.promo-art rect{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
@@ -218,7 +250,7 @@ section{padding-block:var(--space-8)}
 .cta.left{justify-content:flex-start;margin-top:var(--space-5)}
 .promo .dates{display:flex;align-items:center;gap:6px;margin-top:var(--space-3);font-size:13px;color:var(--color-ink-muted)}
 .promo .dates svg{width:16px;height:16px;flex:none}
-.del{margin-top:var(--space-2);align-self:flex-start;background:none;border:0;padding:0;min-height:44px;font:inherit;font-size:14px;color:#b3261e;text-decoration:underline;cursor:pointer}
+.del{margin-top:var(--space-2);align-self:flex-start;background:none;border:0;padding:0;min-height:44px;font:inherit;font-size:14px;color:var(--color-accent-ink);text-decoration:underline;cursor:pointer}
 .chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:var(--radius-badge);border:1px solid var(--color-border);margin-left:6px;vertical-align:2px;color:var(--color-ink-muted)}
 .empty{text-align:center;color:var(--color-ink-muted);display:flex;flex-direction:column;align-items:center;gap:var(--space-4)}
 .promos:empty,.empty[hidden]{display:none}
@@ -251,8 +283,8 @@ dialog{max-height:92vh;overflow:auto}
 .groom-art path,.groom-art circle{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .groom-art .ink{stroke:var(--color-ink)}
 .groom-art .ink circle{fill:var(--color-ink);stroke:none}
-.groom-art .accent{stroke:var(--color-accent)}
-.groom-art .fog{stroke:#cfd1d6}
+.groom-art .accent{stroke:var(--color-border)}
+.groom-art .fog{stroke:var(--color-fog)}
 .checks-title{margin-top:var(--space-5);font-weight:700}
 .home-note{margin-top:var(--space-4);color:var(--color-ink-muted)}
 .home .lead{font-size:var(--step-1);line-height:1.45;margin-top:var(--space-5)}
@@ -262,7 +294,7 @@ dialog{max-height:92vh;overflow:auto}
 .checks svg{width:16px;height:16px;flex:none;margin-top:6px}
 
 /* Diálogos */
-dialog{border:1px solid var(--color-border);border-radius:var(--radius);padding:var(--space-32);width:min(480px,92vw);color:var(--color-ink);box-shadow:var(--shadow)}
+dialog{border:1px solid var(--color-border);border-radius:var(--radius);padding:var(--space-32);width:min(480px,92vw);color:var(--color-ink)}
 dialog::backdrop{background:rgba(20,24,28,.35)}
 dialog h2{font-size:var(--step-2);margin-bottom:var(--space-3)}
 dialog label{display:block;font-size:14px;font-weight:700;margin:var(--space-4) 0 6px}
@@ -272,7 +304,7 @@ dialog .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 .muted{color:var(--color-ink-muted);font-weight:400}
 .hint{font-size:13px;margin-top:var(--space-3);line-height:1.5}
 .card .actions{display:flex;gap:var(--space-4)}
-.err{color:#b3261e;font-size:14px;min-height:1.4em;margin-top:var(--space-3)}
+.err{color:var(--color-accent-ink);font-size:14px;min-height:1.4em;margin-top:var(--space-3)}
 
 /* Horario + Ubicación */
 .visit .panel{background:var(--color-bg);border-color:var(--color-fog)}
@@ -281,7 +313,7 @@ dialog .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 .panel{background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius);padding:var(--space-32);height:100%}
 .status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:var(--space-4);min-height:24px}
 .status .dot{width:8px;height:8px;border-radius:50%;background:var(--color-icon)}
-.status.open .dot{background:#2b6451}
+.status.open .dot{background:var(--color-forest)}
 .hours{width:100%;border-collapse:collapse}
 .hours caption{text-align:left;font-family:var(--font-display);font-size:var(--step-2);padding-bottom:var(--space-4)}
 .hours th,.hours td{text-align:left;padding:12px 0;border-top:1px solid var(--color-fog);font-weight:400;vertical-align:top}
@@ -307,7 +339,7 @@ footer .brand{margin-bottom:6px}
 .copy{grid-column:1/-1;padding-top:var(--space-5);border-top:1px solid var(--color-fog)}
 
 /* Admin */
-.admin-strip{position:sticky;top:64px;z-index:40;background:#fffbea;border-bottom:1px solid #f3dd94;font-size:13px}
+.admin-strip{position:sticky;top:64px;z-index:40;background:var(--color-surface);border-bottom:1px solid var(--color-border);font-size:13px}
 .admin-strip .container{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:44px}
 .admin-strip[hidden]{display:none}
 .btn.xs{min-height:40px;padding:0 14px;font-size:13px}
@@ -332,12 +364,12 @@ footer .brand{margin-bottom:6px}
 .book .slot:has(input:focus-visible){outline:2px solid var(--color-accent-ink);outline-offset:2px}
 .book .slot.taken{color:var(--color-icon);text-decoration:line-through;background:var(--color-surface);border-color:var(--color-fog);cursor:not-allowed}
 .book .sum{margin-top:var(--space-5);font-weight:700;min-height:1.7em}
-.book .btn-wa{margin-top:var(--space-3)}
+.book #b-submit{margin-top:var(--space-3)}
 .book .ok{margin-top:var(--space-4);padding:var(--space-4);border:1px solid var(--color-border);border-left:3px solid var(--color-accent);border-radius:var(--radius-btn);display:flex;flex-direction:column;gap:var(--space-3);align-items:flex-start}
 .book .ok[hidden]{display:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
-.agenda{margin-bottom:var(--space-6);border-color:var(--color-accent)}
+.agenda{margin-bottom:var(--space-6);border-color:var(--color-ink)}
 .agenda[hidden]{display:none}
 .agenda.busy{opacity:.6;pointer-events:none}
 .ag-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3)}
@@ -360,7 +392,7 @@ footer .brand{margin-bottom:6px}
 .ag-actions select{font:inherit;font-size:14px;border:1px solid var(--color-border);border-radius:var(--radius-btn);padding:6px 8px;min-height:40px;background:#fff;color:var(--color-ink)}
 .ag-actions .edit,.ag-actions .del{margin:0}
 .ag-empty{padding:var(--space-4) 0;border-top:1px solid var(--color-fog);color:var(--color-ink-muted)}
-.st-confirmada .chip.st{border-color:var(--color-accent);color:var(--color-accent-ink)}
+.st-confirmada .chip.st{border-color:var(--color-forest);color:var(--color-forest)}
 .st-pendiente .chip.st{border-color:#fcb827;background:#fff7e0;color:#6b4a00}
 .st-cancelada,.st-no-asistio{opacity:.6}
 .st-cancelada strong{text-decoration:line-through}
@@ -409,7 +441,7 @@ footer .brand{margin-bottom:6px}
   .shop .card .price{font-size:18px}
   .shop .btn.sm{width:100%;white-space:normal;text-align:center;font-size:13px;padding:6px 10px;line-height:1.25;gap:6px}
   .shop .btn.sm svg{width:16px;height:16px}
-  .frame{margin-top:var(--space-32);border-radius:12px}
+  .frame{margin-top:var(--space-32);border-radius:12px;aspect-ratio:4/3}
   .panel{padding:var(--space-5)}
   .hours td span{display:block}
   footer .container{grid-template-columns:1fr 1fr}
@@ -421,6 +453,7 @@ footer .brand{margin-bottom:6px}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .js .reveal{opacity:1;transform:none}
   [data-depth]{transform:none!important}
+  .scene .h1{opacity:1;transform:translate(0,-60px)}
 }
 </style>
 </head>
@@ -467,7 +500,6 @@ footer .brand{margin-bottom:6px}
       </svg>
     </div>
     <div class="container">
-      <span class="eyebrow">Clínica y estética veterinaria · Hermosillo</span>
       <h1 id="hero-title">Tu mascota, cuidada como en <span class="u">casa</span></h1>
       <div class="cta">
         <a class="btn btn-primary" href="tel:+526622164455">
@@ -485,10 +517,125 @@ footer .brand{margin-bottom:6px}
         <span><strong>4,3</strong> de 5 · 55 reseñas en Google</span>
       </p>
       <div class="frame" data-depth="0.06">
-        <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" width="1280" height="720" aria-label="Animación de línea: un perro y un gato sentados, con un trazo de latido de corazón">
-          <source src="assets/hero-720.mp4" type="video/mp4" media="(max-width: 900px)">
-          <source src="assets/hero-1080.mp4" type="video/mp4">
-        </video>
+        <svg class="scene" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="scene-title">
+          <title id="scene-title">Ilustración animada: un perro y un gato felices dentro de una casita, con corazones que salen por la puerta</title>
+          <defs>
+            <pattern id="shingle" width="40" height="24" patternUnits="userSpaceOnUse"><path d="M0 0a20 16 0 0 0 40 0" fill="none" stroke="#d5d6d9" stroke-width="2"/></pattern>
+            <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#e6e7eb"/></pattern>
+            <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v10" stroke="#dcdde1" stroke-width="2"/></pattern>
+          </defs>
+          <rect width="1280" height="720" fill="url(#dots)"/>
+
+          <!-- cielo -->
+          <g class="sun">
+            <circle cx="214" cy="168" r="34" fill="#fff" stroke="#444" stroke-width="3"/>
+            <g class="rays" stroke="#444" stroke-width="3" stroke-linecap="round">
+              <path d="M214 112v-18M214 224v18M158 168h-18M270 168h18M174 128l-12-12M254 208l12 12M174 208l-12 12M254 128l12-12"/>
+            </g>
+          </g>
+          <g class="cloud"><path d="M968 196c-26 0-34-34-8-42 2-26 38-34 52-12 12-18 46-14 48 12 26 0 30 42 0 42z" fill="#fff" stroke="#d5d6d9" stroke-width="3" stroke-linejoin="round"/></g>
+          <g class="cloud c2"><path d="M1086 120c-18 0-22-24-4-28 2-18 26-22 36-8 8-12 32-8 32 8 18 2 20 28 0 28z" fill="#fff" stroke="#e6e7eb" stroke-width="3" stroke-linejoin="round"/></g>
+          <g fill="none" stroke="#d5d6d9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path class="tw" d="M360 110c2 12 3 13 15 15-12 2-13 3-15 15-2-12-3-13-15-15 12-2 13-3 15-15z"/>
+            <path class="tw t2" d="M930 300c1.6 10 2.4 11 12 12-9.6 1.6-10.4 2.4-12 12-1.6-9.6-2.4-10.4-12-12 9.6-1 10.4-2 12-12z"/>
+            <path class="tw t3" d="M1180 250c2 12 3 13 15 15-12 2-13 3-15 15-2-12-3-13-15-15 12-2 13-3 15-15z"/>
+            <path class="tw t2" d="M120 300c1.6 10 2.4 11 12 12-9.6 1.6-10.4 2.4-12 12-1.6-9.6-2.4-10.4-12-12 9.6-1 10.4-2 12-12z"/>
+          </g>
+
+          <!-- piso -->
+          <ellipse cx="640" cy="616" rx="330" ry="18" fill="#f3f5f7"/>
+          <path d="M90 614c180-4 330 3 550-1s380-3 550 1" fill="none" stroke="#d5d6d9" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- casita -->
+          <g stroke="#444" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M766 300V196h46v72" fill="#fff"/>
+            <path d="M760 196h58" />
+            <path d="M420 613V372h440v241" fill="#fff"/>
+            <path d="M420 613V372h440v241" fill="url(#hatch)" stroke="none" opacity=".55"/>
+            <path d="M505 613V480a135 135 0 0 1 270 0v133z" fill="#eceef1"/>
+            <path d="M370 384L640 156l270 228c4 6 0 12-8 12H378c-8 0-12-6-8-12z" fill="#fff"/>
+            <path d="M370 384L640 156l270 228c4 6 0 12-8 12H378c-8 0-12-6-8-12z" fill="url(#shingle)" stroke="none"/>
+            <circle cx="640" cy="292" r="38" fill="#fff"/>
+          </g>
+          <g fill="none" stroke="#d5d6d9" stroke-width="3" stroke-linecap="round">
+            <path d="M438 420h34M444 452h20M438 560h28M806 424h36M816 458h22M810 572h30"/>
+            <path d="M524 470a118 118 0 0 1 60-86M542 500a104 104 0 0 1 30-68"/>
+            <circle cx="640" cy="292" r="28"/>
+          </g>
+          <path class="beat" d="M640 306c-20-12-16-30-4-30 2 0 4 1 4 4 0-3 2-4 4-4 12 0 16 18-4 30z" fill="#dd4c4f"/>
+          <g class="smoke" fill="#fff" stroke="#d5d6d9" stroke-width="3">
+            <circle class="s1" cx="789" cy="176" r="10"/><circle class="s2" cx="789" cy="176" r="10"/><circle class="s3" cx="789" cy="176" r="10"/>
+          </g>
+
+          <!-- cojín -->
+          <ellipse cx="640" cy="603" rx="150" ry="16" fill="#fff" stroke="#444" stroke-width="3"/>
+          <path d="M512 603h256" stroke="#d5d6d9" stroke-width="2.5" stroke-dasharray="6 8" stroke-linecap="round"/>
+
+          <g stroke="#444" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+            <!-- perro -->
+            <path class="wag" d="M552 586c-34 0-48-26-40-52" fill="none" stroke-width="5"/>
+            <path d="M548 603c-8-32-3-67 17-80h43c18 13 24 48 18 80z" fill="#fff"/>
+            <path d="M576 550q5 5 10 0M592 562q5 5 10 0" fill="none" stroke="#c9cbd0" stroke-width="2.5"/>
+            <path d="M575 562v38M598 562v38" fill="none"/>
+            <path d="M564 603q11-12 22 0M588 603q11-12 22 0" fill="#fff"/>
+            <g class="dog-head">
+              <path d="M558 518q29 16 58 0" fill="none" stroke="#dd4c4f" stroke-width="6"/>
+              <circle cx="587" cy="531" r="6" fill="#fcb827" stroke-width="2.5"/>
+              <path d="M587 412c35 0 53 26 51 58s-24 52-51 52-49-20-51-52 16-58 51-58z" fill="#fff"/>
+              <path d="M603 418c16 3 28 15 31 32-14 3-28-7-31-32z" fill="#e6e7eb" stroke="none"/>
+              <path d="M548 428c-24 2-36 42-26 72 6 16 22 10 24-6z" fill="#f3f5f7"/>
+              <path class="ear" d="M626 428c24 2 36 42 26 72-6 16-22 10-24-6z" fill="#f3f5f7"/>
+              <path d="M560 466q9-10 18 0M596 466q9-10 18 0" fill="none"/>
+              <circle cx="556" cy="487" r="9" fill="#dd4c4f" opacity=".16" stroke="none"/>
+              <circle cx="618" cy="487" r="9" fill="#dd4c4f" opacity=".16" stroke="none"/>
+              <path d="M578 479q9-6 18 0-2 9-9 10-7-1-9-10z" fill="#444" stroke-width="2.5"/>
+              <path class="tongue" d="M580 500q7 18 14 0z" fill="#dd4c4f" stroke-width="2.5"/>
+              <path d="M587 489v6M572 493q15 16 30 0" fill="none" stroke-width="3"/>
+            </g>
+
+            <!-- gato -->
+            <path class="sway" d="M735 597c38 0 46-36 24-58" fill="none" stroke-width="5"/>
+            <path d="M681 603c-6-30-1-57 13-71h22c14 14 20 41 14 71z" fill="#fff"/>
+            <path d="M724 560l-9 3M727 576l-10 3" fill="none" stroke="#c9cbd0" stroke-width="3"/>
+            <path d="M697 566v34M713 566v34" fill="none"/>
+            <path d="M688 603q9-10 18 0M704 603q9-10 18 0" fill="#fff"/>
+            <g class="cat-head">
+              <path d="M668 470l-2-42 28 24z" fill="#fff"/>
+              <path class="ear2" d="M742 470l2-42-28 24z" fill="#fff"/>
+              <path d="M705 450c27 0 44 17 44 40s-19 36-44 36-44-14-44-36 17-40 44-40z" fill="#fff"/>
+              <path d="M673 456l-1-14 10 8M737 456l1-14-10 8" fill="none" stroke="#c9cbd0" stroke-width="2.5"/>
+              <path d="M705 456v10M694 458l3 8M716 458l-3 8" fill="none" stroke="#c9cbd0" stroke-width="3"/>
+              <path d="M682 488q8-9 16 0M712 488q8-9 16 0" fill="none"/>
+              <circle cx="680" cy="503" r="8" fill="#dd4c4f" opacity=".16" stroke="none"/>
+              <circle cx="730" cy="503" r="8" fill="#dd4c4f" opacity=".16" stroke="none"/>
+              <path d="M700 497h10l-5 6z" fill="#444" stroke-width="2.5"/>
+              <path d="M695 507q5 6 10 0 5 6 10 0" fill="none" stroke-width="3"/>
+              <path class="whisk" d="M664 498h-26M664 507l-24 6M746 498h26M746 507l24 6" fill="none" stroke-width="2.5"/>
+            </g>
+          </g>
+
+          <!-- corazones -->
+          <g fill="#fff" stroke="#dd4c4f" stroke-width="3" stroke-linejoin="round">
+            <path class="heart h1" d="M645 420c-16-10-13-24-4-24 2 0 4 1 4 3 0-2 2-3 4-3 9 0 12 14-4 24z"/>
+            <path class="heart h2" d="M645 420c-16-10-13-24-4-24 2 0 4 1 4 3 0-2 2-3 4-3 9 0 12 14-4 24z"/>
+            <path class="heart h3" d="M645 420c-16-10-13-24-4-24 2 0 4 1 4 3 0-2 2-3 4-3 9 0 12 14-4 24z"/>
+          </g>
+
+          <!-- afuera -->
+          <g stroke="#444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M256 588h88l-9 25h-70z" fill="#fff"/>
+            <path d="M262 588q7-10 14 0 7-10 14 0 7-10 14 0 7-10 14 0 7-10 14 0 6-9 12 0" fill="#e6e7eb" stroke-width="2.5"/>
+            <path d="M282 602h36" fill="none" stroke="#d5d6d9"/>
+            <g class="ball"><circle cx="1000" cy="592" r="21" fill="#fff"/><path d="M981 584c14 8 26 8 38 0M984 604c12-6 22-6 32 0" fill="none" stroke="#dd4c4f" stroke-width="2.5"/></g>
+            <path d="M1090 613c-4-28 2-48 8-60M1120 613c2-22-2-36-8-46M1064 613c0-18 4-28 10-36" fill="none" stroke="#888"/>
+            <path d="M1098 540c-8-10 4-20 10-10 10-6 16 8 6 12 8 8-4 18-10 10-6 10-20 2-12-6-10-2-6-16 6-6z" fill="#fff" stroke-width="2.5"/>
+            <circle cx="1104" cy="540" r="4.5" fill="#fcb827" stroke="none"/>
+            <path d="M1112 560c-6-8 3-16 8-8 8-5 13 6 5 10 6 6-3 14-8 8-5 8-16 2-10-5-8-2-5-13 5-5z" fill="#fff" stroke-width="2.5"/>
+            <circle cx="1116" cy="560" r="3.5" fill="#fcb827" stroke="none"/>
+            <path d="M1074 574c-5-7 3-13 7-7 7-4 11 5 4 8 5 5-3 11-7 7-4 6-13 2-8-4-7-2-4-11 4-4z" fill="#fff" stroke-width="2.5"/>
+            <path d="M176 613l5-18 5 18 6-13 4 13M392 613l4-14 4 14 5-10 3 10M880 613l4-14 4 14 5-10 3 10M1196 613l5-16 4 16 5-12 4 12" fill="none" stroke="#888" stroke-width="2.5"/>
+          </g>
+        </svg>
       </div>
     </div>
   </section>
@@ -508,7 +655,6 @@ footer .brand{margin-bottom:6px}
     </div>
     <div class="container grid" style="position:relative;z-index:1">
       <div class="text">
-        <span class="eyebrow reveal">Nosotros</span>
         <h2 id="about-title" class="reveal d1" style="font-size:var(--step-3);margin-bottom:var(--space-5)">Atención cercana, sin prisas</h2>
         <p class="lead reveal d2">Animal Home es una clínica y estética veterinaria en la colonia Luis Encinas, en Hermosillo. Abrimos todos los días, también en domingo.</p>
         <p class="reveal d2">Un lugar donde tu perro o tu gato recibe <span class="mark">consulta, vacunas y su baño</span> en el mismo sitio, con calma y cuidado, y donde tú sales con las cosas claras. Si tienes una duda, una cita pendiente o algo te preocupa, llámanos y te orientamos.</p>
@@ -544,7 +690,6 @@ footer .brand{margin-bottom:6px}
   <section id="servicios" aria-labelledby="serv-title">
     <div class="container">
       <div class="head center">
-        <span class="eyebrow reveal">Servicios</span>
         <h2 id="serv-title" class="reveal d1">Cómo podemos ayudarte</h2>
       </div>
       <div class="admin-bar" id="serv-admin" hidden>
@@ -593,7 +738,6 @@ footer .brand{margin-bottom:6px}
   <section class="band home" id="estetica" aria-labelledby="home-title">
     <div class="container grid">
       <div class="text">
-        <span class="eyebrow reveal">Estética veterinaria</span>
         <h2 id="home-title" class="reveal d1">Baño y corte, en manos de quien la cuida</h2>
         <p class="lead reveal d2">Su estética se hace en la misma clínica, con un equipo que conoce su salud y la trata con paciencia.</p>
         <p class="reveal d2 checks-title">En estética te ofrecemos:</p>
@@ -644,7 +788,6 @@ footer .brand{margin-bottom:6px}
   <section id="citas" aria-labelledby="citas-title">
     <div class="container">
       <div class="head center">
-        <span class="eyebrow reveal">Citas</span>
         <h2 id="citas-title" class="reveal d1">Agenda tu cita</h2>
         <p class="reveal d2" id="citas-lead">Elige el servicio, el día y la hora. Te abrimos WhatsApp con tu solicitud y te confirmamos el horario.</p>
       </div>
@@ -696,7 +839,7 @@ footer .brand{margin-bottom:6px}
           <textarea id="b-notes" rows="2" maxlength="400" placeholder="Síntomas, raza y tamaño para estética, vacunas pendientes…"></textarea>
           <div class="hp" aria-hidden="true"><label for="b-website">No llenar</label><input id="b-website" tabindex="-1" autocomplete="off"></div>
           <p class="sum" id="b-sum" aria-live="polite"></p>
-          <button class="btn btn-wa" type="submit" id="b-submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>Solicitar cita por WhatsApp</button>
+          <button class="btn btn-primary" type="submit" id="b-submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>Solicitar cita por WhatsApp</button>
           <p class="err" id="b-err" role="alert"></p>
           <div class="ok" id="b-ok" tabindex="-1" hidden></div>
         </fieldset>
@@ -708,7 +851,6 @@ footer .brand{margin-bottom:6px}
   <section class="band" id="promociones" aria-labelledby="promo-title">
     <div class="container">
       <div class="head center">
-        <span class="eyebrow reveal">Promociones</span>
         <h2 id="promo-title" class="reveal d1">Promociones vigentes</h2>
         <p class="reveal d2">Escríbenos por WhatsApp y te damos los detalles de cada promoción.</p>
       </div>
@@ -728,7 +870,6 @@ footer .brand{margin-bottom:6px}
   <section id="tienda" aria-labelledby="shop-title">
     <div class="container">
       <div class="head center">
-        <span class="eyebrow reveal">Tienda</span>
         <h2 id="shop-title" class="reveal d1">Accesorios para tu mascota</h2>
         <p class="reveal d2">Pregunta por disponibilidad, tallas y colores por WhatsApp.</p>
       </div>
@@ -801,7 +942,6 @@ footer .brand{margin-bottom:6px}
   <section class="band visit" id="visitanos" aria-labelledby="visit-title">
     <div class="container">
       <div class="head">
-        <span class="eyebrow reveal">Visítanos</span>
         <h2 id="visit-title" class="reveal d1">Horario y ubicación</h2>
       </div>
       <div class="grid">

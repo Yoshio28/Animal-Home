@@ -2,12 +2,12 @@
 
 Sitio de una página para Animal Home (Camelia 534, Luis Encinas, Hermosillo, Son.).
 Mismas funciones que el sitio de Haros Veterinaria, con el estilo "cuaderno blanco"
-(fondo blanco, titulares en peso 400, un solo acento: el azul del logotipo `#0272ba`),
+(fondo blanco, titulares en peso 400, un solo acento: Bear Red `#dd4c4f`),
 más un sistema de citas.
 
 ## Funciones
 - Navbar fijo con menú para celular y sección activa.
-- Hero con video en loop y calificación de Google (4,3 · 55 reseñas).
+- Hero con animación (SVG) de un perro y un gato felices en una casita, y calificación de Google (4,3 · 55 reseñas).
 - Servicios, promociones y tienda de accesorios **administrables**, con fotos.
 - Promociones con fecha de inicio y fin; las vencidas dejan de mostrarse y se borran.
 - **Citas**: el cliente elige servicio, día y hora (solo se muestran horarios libres, según el
